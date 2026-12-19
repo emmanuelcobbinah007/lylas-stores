@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PrismaClient, Prisma } from "@/generated/prisma";
+import { checkPromoCode } from "@/lib/promoCodes";
 import jwt from "jsonwebtoken";
 
 const prisma = new PrismaClient();
@@ -96,18 +97,12 @@ export async function POST(request: NextRequest) {
         let discountAmount = 0;
         let promoCodeRecord = null;
         if (promoCode) {
-          promoCodeRecord = await tx.promoCode.findUnique({
-            where: { code: promoCode.toUpperCase() },
-          });
-
-          if (promoCodeRecord) {
-            if (promoCodeRecord.discountType === "PERCENTAGE") {
-              discountAmount = (subtotal * promoCodeRecord.discountValue) / 100;
-            } else {
-              discountAmount = promoCodeRecord.discountValue;
-            }
-            // Ensure discount doesn't exceed subtotal
-            discountAmount = Math.min(discountAmount, subtotal);
+          // The same check as the checkout's "Apply": a code that isn't usable
+          // takes nothing off, and the total check below refuses the Order.
+          const check = await checkPromoCode(tx, String(promoCode), userId, subtotal);
+          if (check.ok) {
+            promoCodeRecord = check.promo;
+            discountAmount = check.discountAmount;
           }
         }
 

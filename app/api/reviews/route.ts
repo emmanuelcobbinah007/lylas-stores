@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PrismaClient } from "@/generated/prisma";
 import jwt from "jsonwebtoken";
+import { customerIdFrom } from "@/lib/customer";
 
 const prisma = new PrismaClient();
 
@@ -253,23 +254,8 @@ export async function POST(request: NextRequest) {
 // PUT /api/reviews - Update an existing review
 export async function PUT(request: NextRequest) {
   try {
-    const token = request.headers.get("authorization")?.replace("Bearer ", "");
-
-    if (!token) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Authentication required",
-        },
-        { status: 401 }
-      );
-    }
-
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET || "fallback-secret"
-    ) as { userId?: string; id?: string };
-    const userId = decoded.userId || decoded.id;
+    // The Customer comes from their sign-in token (cookie or Bearer), never a fallback secret.
+    const userId = customerIdFrom(request);
 
     if (!userId) {
       return NextResponse.json(
