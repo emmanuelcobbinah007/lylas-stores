@@ -19,7 +19,9 @@ import PaystackCheckout from "../PaystackCheckout";
 type CartItem = {
   id: string;
   quantity: number;
+  /** The Variant's name; null for a Product without options. */
   size: string | null;
+  variantId: string | null;
   priceAtTimeOfAddition: number;
   product: {
     id: string;
@@ -392,7 +394,8 @@ export default function CartModal({
                 {items.map((item) => (
                   <div key={item.id} className="flex justify-between text-sm">
                     <span className="text-gray-600 font-poppins">
-                      {item.product.name} × {item.quantity}
+                      {item.product.name}
+                      {item.size ? ` (${item.size})` : ""} × {item.quantity}
                     </span>
                     <span className="text-gray-900 font-poppins">
                       ₵{(getItemPrice(item) * item.quantity).toFixed(2)}
@@ -714,6 +717,7 @@ export default function CartModal({
                     {item.product.name}
                   </h3>
                   <p className="text-sm text-gray-500 font-poppins">
+                    {item.size ? `${item.size} · ` : ""}
                     {item.product.category.name}
                   </p>
                   <p className="text-lg font-poppins font-semibold text-gray-900 mt-1">

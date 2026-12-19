@@ -69,11 +69,12 @@ export async function POST(request: NextRequest) {
     // Start a transaction to ensure data consistency
     const order = await prisma.$transaction(
       async (tx: Prisma.TransactionClient) => {
-        // Get user's cart items
+        // Get user's cart items: this Storefront's cart only, not their carts on the other Storefronts
         const cartItems = await tx.cartItem.findMany({
           where: {
             cart: {
               userId,
+              storefront: "LYLA",
             },
           },
           include: {
@@ -139,6 +140,7 @@ export async function POST(request: NextRequest) {
                 productId: cartItem.productId,
                 quantity: cartItem.quantity,
                 size: cartItem.size,
+                variantId: cartItem.variantId,
                 priceAtTimeOfOrder: cartItem.priceAtTimeOfAddition,
               },
             });
@@ -158,11 +160,12 @@ export async function POST(request: NextRequest) {
           });
         }
 
-        // Clear the cart
+        // Clear this Storefront's cart only
         await tx.cartItem.deleteMany({
           where: {
             cart: {
               userId,
+              storefront: "LYLA",
             },
           },
         });

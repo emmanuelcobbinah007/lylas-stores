@@ -180,6 +180,29 @@ exports.Prisma.ProductScalarFieldEnum = {
   subCategoryId: 'subCategoryId',
   salePercent: 'salePercent',
   createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  variantSetId: 'variantSetId'
+};
+
+exports.Prisma.VariantScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  name: 'name',
+  position: 'position',
+  stock: 'stock',
+  price: 'price',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.VariantSetScalarFieldEnum = {
+  id: 'id',
+  storefront: 'storefront',
+  name: 'name',
+  label: 'label',
+  options: 'options',
+  sizingType: 'sizingType',
+  createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
 
@@ -221,6 +244,7 @@ exports.Prisma.CartItemScalarFieldEnum = {
   priceAtTimeOfAddition: 'priceAtTimeOfAddition',
   cartId: 'cartId',
   productId: 'productId',
+  variantId: 'variantId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -249,6 +273,7 @@ exports.Prisma.OrderItemScalarFieldEnum = {
   orderId: 'orderId',
   productId: 'productId',
   priceAtTimeOfOrder: 'priceAtTimeOfOrder',
+  variantId: 'variantId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -340,6 +365,8 @@ exports.Prisma.ModelName = {
   Category: 'Category',
   SubCategory: 'SubCategory',
   Product: 'Product',
+  Variant: 'Variant',
+  VariantSet: 'VariantSet',
   ProductImage: 'ProductImage',
   EmailList: 'EmailList',
   FeaturedProduct: 'FeaturedProduct',

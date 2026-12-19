@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { PrismaClient } from "@/generated/prisma";
+import {
+  cartRefusalMessage,
+  chargePrice,
+  lineVariantFields,
+  resolveCartVariant,
+  variantLabel,
+} from "@/lib/variantRules";
 
 const prisma = new PrismaClient();
 
@@ -44,6 +51,7 @@ export async function GET(request: NextRequest) {
             id: true,
             quantity: true,
             size: true,
+            variantId: true,
             priceAtTimeOfAddition: true,
             product: {
               select: {
@@ -69,6 +77,7 @@ export async function GET(request: NextRequest) {
               id: true,
               quantity: true,
               size: true,
+              variantId: true,
               priceAtTimeOfAddition: true,
               product: {
                 select: {
@@ -105,9 +114,9 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { productId, quantity, size } = body;
+    const { productId, quantity, variantId } = body;
 
-    if (!productId || !quantity) {
+    if (!productId || !Number.isInteger(quantity) || quantity < 1) {
       return NextResponse.json(
         { error: "Missing required fields" },
         { status: 400 }
@@ -125,25 +134,35 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // Get product to calculate current price
+    // Get the product with its Variants to check the choice and price it
     const product = await prisma.product.findUnique({
-      where: { id: productId },
-      select: { price: true, salePercent: true },
+      where: { id: productId, storefront: "LYLA", isHidden: false },
+      include: {
+        variants: { orderBy: { position: "asc" } },
+        variantSet: { select: { label: true } },
+      },
     });
 
     if (!product) {
       return NextResponse.json({ error: "Product not found" }, { status: 404 });
     }
 
-    // Calculate current price accounting for sale
-    const currentPrice =
-      product.salePercent > 0
-        ? product.price * (1 - product.salePercent / 100)
-        : product.price;
+    // The Variant must be this Product's and have stock; with several, the Customer must choose.
+    const choice = resolveCartVariant(product, variantId);
+    if (!choice.ok) {
+      return NextResponse.json(
+        { error: cartRefusalMessage(choice.reason, variantLabel(product)), code: choice.reason },
+        { status: choice.reason === "VARIANT_NOT_FOUND" ? 400 : 409 }
+      );
+    }
+    const line = lineVariantFields(choice.variant);
 
-    // Check if item already in cart
+    // The Variant's price with the Effective sale taken off
+    const currentPrice = chargePrice(product, choice.variant);
+
+    // One line per Product and Variant
     const existingItem = await prisma.cartItem.findFirst({
-      where: { cartId: cart.id, productId },
+      where: { cartId: cart.id, productId, variantId: line.variantId },
     });
 
     if (existingItem) {
@@ -157,7 +176,7 @@ export async function POST(request: NextRequest) {
           cartId: cart.id,
           productId,
           quantity,
-          size,
+          ...line,
           priceAtTimeOfAddition: currentPrice,
         },
       });
@@ -172,6 +191,7 @@ export async function POST(request: NextRequest) {
             id: true,
             quantity: true,
             size: true,
+            variantId: true,
             priceAtTimeOfAddition: true,
             product: {
               select: {
@@ -256,6 +276,7 @@ export async function PUT(request: NextRequest) {
             id: true,
             quantity: true,
             size: true,
+            variantId: true,
             priceAtTimeOfAddition: true,
             product: {
               select: {
@@ -332,6 +353,7 @@ export async function DELETE(request: NextRequest) {
             id: true,
             quantity: true,
             size: true,
+            variantId: true,
             priceAtTimeOfAddition: true,
             product: {
               select: {
