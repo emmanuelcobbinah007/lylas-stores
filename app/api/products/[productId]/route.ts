@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PrismaClient, Prisma } from "@/generated/prisma";
+import { variantInclude, variantView } from "@/lib/variantView";
 
 const prisma = new PrismaClient();
 
@@ -42,6 +43,7 @@ export async function GET(
             rating: true,
           },
         },
+        ...variantInclude,
       },
     });
 
@@ -58,17 +60,18 @@ export async function GET(
           reviewCount
         : 0;
 
+    // Prices, stock and the picker come from the Product's Variants (ADR 0007 in the admin repo).
+    const view = variantView(product);
+
     const transformedProduct = {
       id: product.id,
       name: product.name,
-      price:
-        product.salePercent > 0
-          ? `₵${(
-              product.price -
-              (product.price * product.salePercent) / 100
-            ).toFixed(2)}`
-          : undefined,
-      originalPrice: `₵${product.price.toFixed(2)}`,
+      price: view.price,
+      originalPrice: view.originalPrice,
+      priceRange: view.priceRange,
+      hasVariants: view.hasVariants,
+      variantLabel: view.variantLabel,
+      variants: view.variants,
       image: product.images[0]?.url || "/images/placeholder.jpg",
       images: product.images.map((img) => img.url),
       description: product.descriptionLong || product.descriptionShort,
@@ -78,14 +81,14 @@ export async function GET(
       subCategoryName: product.subCategory?.name,
       rating: averageRating,
       reviews: reviewCount,
-      inStock: product.stock > 0,
+      inStock: view.inStock,
       isOnSale: product.salePercent > 0,
       categoryId: product.categoryId,
       subCategoryId: product.subCategoryId,
-      stock: product.stock,
+      stock: view.stock,
       salePercent: product.salePercent,
       features: [
-        `Stock: ${product.stock} units`,
+        `Stock: ${view.stock} units`,
         product.salePercent > 0
           ? `${product.salePercent}% off`
           : "Regular price",

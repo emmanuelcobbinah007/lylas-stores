@@ -15,6 +15,8 @@ type Product = {
   description?: string;
   isOnSale?: boolean;
   originalPrice?: string;
+  /** Set when the Product's Variants cost different amounts: the card shows "From" the cheapest. */
+  priceRange?: string;
 };
 
 export default function ProductCard({
@@ -70,6 +72,7 @@ export default function ProductCard({
           >
             <div className="bg-white/95 backdrop-blur-sm px-6 py-3 rounded-full">
               <span className="text-lg font-medium text-gray-900 font-poppins">
+                {product.priceRange ? "From " : ""}
                 {product.price ? product.price : product.originalPrice}
               </span>
             </div>
@@ -112,11 +115,13 @@ export default function ProductCard({
                   {product.originalPrice}
                 </span>
                 <span className="text-lg font-medium font-poppins text-red-600">
+                  {product.priceRange ? "From " : ""}
                   {product.price}
                 </span>
               </>
             ) : (
               <span className="text-lg font-medium font-poppins text-gray-900">
+                {product.priceRange ? "From " : ""}
                 {product.originalPrice}
               </span>
             )}

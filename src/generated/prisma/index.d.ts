@@ -39,6 +39,16 @@ export type SubCategory = $Result.DefaultSelection<Prisma.$SubCategoryPayload>
  */
 export type Product = $Result.DefaultSelection<Prisma.$ProductPayload>
 /**
+ * Model Variant
+ * 
+ */
+export type Variant = $Result.DefaultSelection<Prisma.$VariantPayload>
+/**
+ * Model VariantSet
+ * A Storefront's reusable list of Variant names. See GLOSSARY.md.
+ */
+export type VariantSet = $Result.DefaultSelection<Prisma.$VariantSetPayload>
+/**
  * Model ProductImage
  * 
  */
@@ -331,6 +341,26 @@ export class PrismaClient<
     * ```
     */
   get product(): Prisma.ProductDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.variant`: Exposes CRUD operations for the **Variant** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Variants
+    * const variants = await prisma.variant.findMany()
+    * ```
+    */
+  get variant(): Prisma.VariantDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.variantSet`: Exposes CRUD operations for the **VariantSet** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more VariantSets
+    * const variantSets = await prisma.variantSet.findMany()
+    * ```
+    */
+  get variantSet(): Prisma.VariantSetDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.productImage`: Exposes CRUD operations for the **ProductImage** model.
@@ -877,6 +907,8 @@ export namespace Prisma {
     Category: 'Category',
     SubCategory: 'SubCategory',
     Product: 'Product',
+    Variant: 'Variant',
+    VariantSet: 'VariantSet',
     ProductImage: 'ProductImage',
     EmailList: 'EmailList',
     FeaturedProduct: 'FeaturedProduct',
@@ -905,7 +937,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "review" | "user" | "category" | "subCategory" | "product" | "productImage" | "emailList" | "featuredProduct" | "cart" | "cartItem" | "order" | "orderItem" | "storewideSale" | "promoCode" | "promoCodeUsage"
+      modelProps: "review" | "user" | "category" | "subCategory" | "product" | "variant" | "variantSet" | "productImage" | "emailList" | "featuredProduct" | "cart" | "cartItem" | "order" | "orderItem" | "storewideSale" | "promoCode" | "promoCodeUsage"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1276,6 +1308,154 @@ export namespace Prisma {
           count: {
             args: Prisma.ProductCountArgs<ExtArgs>
             result: $Utils.Optional<ProductCountAggregateOutputType> | number
+          }
+        }
+      }
+      Variant: {
+        payload: Prisma.$VariantPayload<ExtArgs>
+        fields: Prisma.VariantFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.VariantFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.VariantFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantPayload>
+          }
+          findFirst: {
+            args: Prisma.VariantFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.VariantFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantPayload>
+          }
+          findMany: {
+            args: Prisma.VariantFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantPayload>[]
+          }
+          create: {
+            args: Prisma.VariantCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantPayload>
+          }
+          createMany: {
+            args: Prisma.VariantCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.VariantCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantPayload>[]
+          }
+          delete: {
+            args: Prisma.VariantDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantPayload>
+          }
+          update: {
+            args: Prisma.VariantUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantPayload>
+          }
+          deleteMany: {
+            args: Prisma.VariantDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.VariantUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.VariantUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantPayload>[]
+          }
+          upsert: {
+            args: Prisma.VariantUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantPayload>
+          }
+          aggregate: {
+            args: Prisma.VariantAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVariant>
+          }
+          groupBy: {
+            args: Prisma.VariantGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VariantGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.VariantCountArgs<ExtArgs>
+            result: $Utils.Optional<VariantCountAggregateOutputType> | number
+          }
+        }
+      }
+      VariantSet: {
+        payload: Prisma.$VariantSetPayload<ExtArgs>
+        fields: Prisma.VariantSetFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.VariantSetFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantSetPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.VariantSetFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantSetPayload>
+          }
+          findFirst: {
+            args: Prisma.VariantSetFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantSetPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.VariantSetFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantSetPayload>
+          }
+          findMany: {
+            args: Prisma.VariantSetFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantSetPayload>[]
+          }
+          create: {
+            args: Prisma.VariantSetCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantSetPayload>
+          }
+          createMany: {
+            args: Prisma.VariantSetCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.VariantSetCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantSetPayload>[]
+          }
+          delete: {
+            args: Prisma.VariantSetDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantSetPayload>
+          }
+          update: {
+            args: Prisma.VariantSetUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantSetPayload>
+          }
+          deleteMany: {
+            args: Prisma.VariantSetDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.VariantSetUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.VariantSetUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantSetPayload>[]
+          }
+          upsert: {
+            args: Prisma.VariantSetUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VariantSetPayload>
+          }
+          aggregate: {
+            args: Prisma.VariantSetAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVariantSet>
+          }
+          groupBy: {
+            args: Prisma.VariantSetGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VariantSetGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.VariantSetCountArgs<ExtArgs>
+            result: $Utils.Optional<VariantSetCountAggregateOutputType> | number
           }
         }
       }
@@ -2120,6 +2300,8 @@ export namespace Prisma {
     category?: CategoryOmit
     subCategory?: SubCategoryOmit
     product?: ProductOmit
+    variant?: VariantOmit
+    variantSet?: VariantSetOmit
     productImage?: ProductImageOmit
     emailList?: EmailListOmit
     featuredProduct?: FeaturedProductOmit
@@ -2352,6 +2534,7 @@ export namespace Prisma {
     orderItems: number
     reviews: number
     images: number
+    variants: number
   }
 
   export type ProductCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2359,6 +2542,7 @@ export namespace Prisma {
     orderItems?: boolean | ProductCountOutputTypeCountOrderItemsArgs
     reviews?: boolean | ProductCountOutputTypeCountReviewsArgs
     images?: boolean | ProductCountOutputTypeCountImagesArgs
+    variants?: boolean | ProductCountOutputTypeCountVariantsArgs
   }
 
   // Custom InputTypes
@@ -2398,6 +2582,84 @@ export namespace Prisma {
    */
   export type ProductCountOutputTypeCountImagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProductImageWhereInput
+  }
+
+  /**
+   * ProductCountOutputType without action
+   */
+  export type ProductCountOutputTypeCountVariantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VariantWhereInput
+  }
+
+
+  /**
+   * Count Type VariantCountOutputType
+   */
+
+  export type VariantCountOutputType = {
+    cartItems: number
+    orderItems: number
+  }
+
+  export type VariantCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cartItems?: boolean | VariantCountOutputTypeCountCartItemsArgs
+    orderItems?: boolean | VariantCountOutputTypeCountOrderItemsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * VariantCountOutputType without action
+   */
+  export type VariantCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VariantCountOutputType
+     */
+    select?: VariantCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * VariantCountOutputType without action
+   */
+  export type VariantCountOutputTypeCountCartItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CartItemWhereInput
+  }
+
+  /**
+   * VariantCountOutputType without action
+   */
+  export type VariantCountOutputTypeCountOrderItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrderItemWhereInput
+  }
+
+
+  /**
+   * Count Type VariantSetCountOutputType
+   */
+
+  export type VariantSetCountOutputType = {
+    products: number
+  }
+
+  export type VariantSetCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    products?: boolean | VariantSetCountOutputTypeCountProductsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * VariantSetCountOutputType without action
+   */
+  export type VariantSetCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VariantSetCountOutputType
+     */
+    select?: VariantSetCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * VariantSetCountOutputType without action
+   */
+  export type VariantSetCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductWhereInput
   }
 
 
@@ -7200,6 +7462,7 @@ export namespace Prisma {
     salePercent: number | null
     createdAt: Date | null
     updatedAt: Date | null
+    variantSetId: string | null
   }
 
   export type ProductMaxAggregateOutputType = {
@@ -7217,6 +7480,7 @@ export namespace Prisma {
     salePercent: number | null
     createdAt: Date | null
     updatedAt: Date | null
+    variantSetId: string | null
   }
 
   export type ProductCountAggregateOutputType = {
@@ -7234,6 +7498,7 @@ export namespace Prisma {
     salePercent: number
     createdAt: number
     updatedAt: number
+    variantSetId: number
     _all: number
   }
 
@@ -7265,6 +7530,7 @@ export namespace Prisma {
     salePercent?: true
     createdAt?: true
     updatedAt?: true
+    variantSetId?: true
   }
 
   export type ProductMaxAggregateInputType = {
@@ -7282,6 +7548,7 @@ export namespace Prisma {
     salePercent?: true
     createdAt?: true
     updatedAt?: true
+    variantSetId?: true
   }
 
   export type ProductCountAggregateInputType = {
@@ -7299,6 +7566,7 @@ export namespace Prisma {
     salePercent?: true
     createdAt?: true
     updatedAt?: true
+    variantSetId?: true
     _all?: true
   }
 
@@ -7403,6 +7671,7 @@ export namespace Prisma {
     salePercent: number
     createdAt: Date
     updatedAt: Date
+    variantSetId: string | null
     _count: ProductCountAggregateOutputType | null
     _avg: ProductAvgAggregateOutputType | null
     _sum: ProductSumAggregateOutputType | null
@@ -7439,6 +7708,7 @@ export namespace Prisma {
     salePercent?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    variantSetId?: boolean
     category?: boolean | CategoryDefaultArgs<ExtArgs>
     subCategory?: boolean | Product$subCategoryArgs<ExtArgs>
     featuredProduct?: boolean | Product$featuredProductArgs<ExtArgs>
@@ -7446,6 +7716,8 @@ export namespace Prisma {
     orderItems?: boolean | Product$orderItemsArgs<ExtArgs>
     reviews?: boolean | Product$reviewsArgs<ExtArgs>
     images?: boolean | Product$imagesArgs<ExtArgs>
+    variants?: boolean | Product$variantsArgs<ExtArgs>
+    variantSet?: boolean | Product$variantSetArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
 
@@ -7464,8 +7736,10 @@ export namespace Prisma {
     salePercent?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    variantSetId?: boolean
     category?: boolean | CategoryDefaultArgs<ExtArgs>
     subCategory?: boolean | Product$subCategoryArgs<ExtArgs>
+    variantSet?: boolean | Product$variantSetArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
 
   export type ProductSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -7483,8 +7757,10 @@ export namespace Prisma {
     salePercent?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    variantSetId?: boolean
     category?: boolean | CategoryDefaultArgs<ExtArgs>
     subCategory?: boolean | Product$subCategoryArgs<ExtArgs>
+    variantSet?: boolean | Product$variantSetArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
 
   export type ProductSelectScalar = {
@@ -7502,9 +7778,10 @@ export namespace Prisma {
     salePercent?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    variantSetId?: boolean
   }
 
-  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "descriptionShort" | "descriptionLong" | "price" | "stock" | "isHidden" | "sizingType" | "storefront" | "categoryId" | "subCategoryId" | "salePercent" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "descriptionShort" | "descriptionLong" | "price" | "stock" | "isHidden" | "sizingType" | "storefront" | "categoryId" | "subCategoryId" | "salePercent" | "createdAt" | "updatedAt" | "variantSetId", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     category?: boolean | CategoryDefaultArgs<ExtArgs>
     subCategory?: boolean | Product$subCategoryArgs<ExtArgs>
@@ -7513,15 +7790,19 @@ export namespace Prisma {
     orderItems?: boolean | Product$orderItemsArgs<ExtArgs>
     reviews?: boolean | Product$reviewsArgs<ExtArgs>
     images?: boolean | Product$imagesArgs<ExtArgs>
+    variants?: boolean | Product$variantsArgs<ExtArgs>
+    variantSet?: boolean | Product$variantSetArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProductIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     category?: boolean | CategoryDefaultArgs<ExtArgs>
     subCategory?: boolean | Product$subCategoryArgs<ExtArgs>
+    variantSet?: boolean | Product$variantSetArgs<ExtArgs>
   }
   export type ProductIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     category?: boolean | CategoryDefaultArgs<ExtArgs>
     subCategory?: boolean | Product$subCategoryArgs<ExtArgs>
+    variantSet?: boolean | Product$variantSetArgs<ExtArgs>
   }
 
   export type $ProductPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7534,6 +7815,8 @@ export namespace Prisma {
       orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
       reviews: Prisma.$ReviewPayload<ExtArgs>[]
       images: Prisma.$ProductImagePayload<ExtArgs>[]
+      variants: Prisma.$VariantPayload<ExtArgs>[]
+      variantSet: Prisma.$VariantSetPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -7550,6 +7833,10 @@ export namespace Prisma {
       salePercent: number
       createdAt: Date
       updatedAt: Date
+      /**
+       * The Variant set the Product's Variants were made from; a template, not a live link.
+       */
+      variantSetId: string | null
     }, ExtArgs["result"]["product"]>
     composites: {}
   }
@@ -7951,6 +8238,8 @@ export namespace Prisma {
     orderItems<T extends Product$orderItemsArgs<ExtArgs> = {}>(args?: Subset<T, Product$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     reviews<T extends Product$reviewsArgs<ExtArgs> = {}>(args?: Subset<T, Product$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     images<T extends Product$imagesArgs<ExtArgs> = {}>(args?: Subset<T, Product$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    variants<T extends Product$variantsArgs<ExtArgs> = {}>(args?: Subset<T, Product$variantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    variantSet<T extends Product$variantSetArgs<ExtArgs> = {}>(args?: Subset<T, Product$variantSetArgs<ExtArgs>>): Prisma__VariantSetClient<$Result.GetResult<Prisma.$VariantSetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7994,6 +8283,7 @@ export namespace Prisma {
     readonly salePercent: FieldRef<"Product", 'Float'>
     readonly createdAt: FieldRef<"Product", 'DateTime'>
     readonly updatedAt: FieldRef<"Product", 'DateTime'>
+    readonly variantSetId: FieldRef<"Product", 'String'>
   }
     
 
@@ -8524,6 +8814,49 @@ export namespace Prisma {
   }
 
   /**
+   * Product.variants
+   */
+  export type Product$variantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Variant
+     */
+    select?: VariantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Variant
+     */
+    omit?: VariantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantInclude<ExtArgs> | null
+    where?: VariantWhereInput
+    orderBy?: VariantOrderByWithRelationInput | VariantOrderByWithRelationInput[]
+    cursor?: VariantWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: VariantScalarFieldEnum | VariantScalarFieldEnum[]
+  }
+
+  /**
+   * Product.variantSet
+   */
+  export type Product$variantSetArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VariantSet
+     */
+    select?: VariantSetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VariantSet
+     */
+    omit?: VariantSetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantSetInclude<ExtArgs> | null
+    where?: VariantSetWhereInput
+  }
+
+  /**
    * Product without action
    */
   export type ProductDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8539,6 +8872,2320 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ProductInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Variant
+   */
+
+  export type AggregateVariant = {
+    _count: VariantCountAggregateOutputType | null
+    _avg: VariantAvgAggregateOutputType | null
+    _sum: VariantSumAggregateOutputType | null
+    _min: VariantMinAggregateOutputType | null
+    _max: VariantMaxAggregateOutputType | null
+  }
+
+  export type VariantAvgAggregateOutputType = {
+    position: number | null
+    stock: number | null
+    price: number | null
+  }
+
+  export type VariantSumAggregateOutputType = {
+    position: number | null
+    stock: number | null
+    price: number | null
+  }
+
+  export type VariantMinAggregateOutputType = {
+    id: string | null
+    productId: string | null
+    name: string | null
+    position: number | null
+    stock: number | null
+    price: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type VariantMaxAggregateOutputType = {
+    id: string | null
+    productId: string | null
+    name: string | null
+    position: number | null
+    stock: number | null
+    price: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type VariantCountAggregateOutputType = {
+    id: number
+    productId: number
+    name: number
+    position: number
+    stock: number
+    price: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type VariantAvgAggregateInputType = {
+    position?: true
+    stock?: true
+    price?: true
+  }
+
+  export type VariantSumAggregateInputType = {
+    position?: true
+    stock?: true
+    price?: true
+  }
+
+  export type VariantMinAggregateInputType = {
+    id?: true
+    productId?: true
+    name?: true
+    position?: true
+    stock?: true
+    price?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type VariantMaxAggregateInputType = {
+    id?: true
+    productId?: true
+    name?: true
+    position?: true
+    stock?: true
+    price?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type VariantCountAggregateInputType = {
+    id?: true
+    productId?: true
+    name?: true
+    position?: true
+    stock?: true
+    price?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type VariantAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Variant to aggregate.
+     */
+    where?: VariantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Variants to fetch.
+     */
+    orderBy?: VariantOrderByWithRelationInput | VariantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: VariantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Variants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Variants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Variants
+    **/
+    _count?: true | VariantCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: VariantAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: VariantSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: VariantMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: VariantMaxAggregateInputType
+  }
+
+  export type GetVariantAggregateType<T extends VariantAggregateArgs> = {
+        [P in keyof T & keyof AggregateVariant]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateVariant[P]>
+      : GetScalarType<T[P], AggregateVariant[P]>
+  }
+
+
+
+
+  export type VariantGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VariantWhereInput
+    orderBy?: VariantOrderByWithAggregationInput | VariantOrderByWithAggregationInput[]
+    by: VariantScalarFieldEnum[] | VariantScalarFieldEnum
+    having?: VariantScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: VariantCountAggregateInputType | true
+    _avg?: VariantAvgAggregateInputType
+    _sum?: VariantSumAggregateInputType
+    _min?: VariantMinAggregateInputType
+    _max?: VariantMaxAggregateInputType
+  }
+
+  export type VariantGroupByOutputType = {
+    id: string
+    productId: string
+    name: string
+    position: number
+    stock: number
+    price: number | null
+    createdAt: Date
+    updatedAt: Date
+    _count: VariantCountAggregateOutputType | null
+    _avg: VariantAvgAggregateOutputType | null
+    _sum: VariantSumAggregateOutputType | null
+    _min: VariantMinAggregateOutputType | null
+    _max: VariantMaxAggregateOutputType | null
+  }
+
+  type GetVariantGroupByPayload<T extends VariantGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<VariantGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof VariantGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], VariantGroupByOutputType[P]>
+            : GetScalarType<T[P], VariantGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type VariantSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    name?: boolean
+    position?: boolean
+    stock?: boolean
+    price?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    cartItems?: boolean | Variant$cartItemsArgs<ExtArgs>
+    orderItems?: boolean | Variant$orderItemsArgs<ExtArgs>
+    _count?: boolean | VariantCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["variant"]>
+
+  export type VariantSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    name?: boolean
+    position?: boolean
+    stock?: boolean
+    price?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["variant"]>
+
+  export type VariantSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    name?: boolean
+    position?: boolean
+    stock?: boolean
+    price?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["variant"]>
+
+  export type VariantSelectScalar = {
+    id?: boolean
+    productId?: boolean
+    name?: boolean
+    position?: boolean
+    stock?: boolean
+    price?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type VariantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "name" | "position" | "stock" | "price" | "createdAt" | "updatedAt", ExtArgs["result"]["variant"]>
+  export type VariantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    cartItems?: boolean | Variant$cartItemsArgs<ExtArgs>
+    orderItems?: boolean | Variant$orderItemsArgs<ExtArgs>
+    _count?: boolean | VariantCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type VariantIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }
+  export type VariantIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }
+
+  export type $VariantPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Variant"
+    objects: {
+      product: Prisma.$ProductPayload<ExtArgs>
+      cartItems: Prisma.$CartItemPayload<ExtArgs>[]
+      orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      productId: string
+      name: string
+      /**
+       * Order among the Product's Variants, from 0.
+       */
+      position: number
+      stock: number
+      /**
+       * Null: the Variant uses the Product price.
+       */
+      price: number | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["variant"]>
+    composites: {}
+  }
+
+  type VariantGetPayload<S extends boolean | null | undefined | VariantDefaultArgs> = $Result.GetResult<Prisma.$VariantPayload, S>
+
+  type VariantCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<VariantFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: VariantCountAggregateInputType | true
+    }
+
+  export interface VariantDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Variant'], meta: { name: 'Variant' } }
+    /**
+     * Find zero or one Variant that matches the filter.
+     * @param {VariantFindUniqueArgs} args - Arguments to find a Variant
+     * @example
+     * // Get one Variant
+     * const variant = await prisma.variant.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends VariantFindUniqueArgs>(args: SelectSubset<T, VariantFindUniqueArgs<ExtArgs>>): Prisma__VariantClient<$Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Variant that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {VariantFindUniqueOrThrowArgs} args - Arguments to find a Variant
+     * @example
+     * // Get one Variant
+     * const variant = await prisma.variant.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends VariantFindUniqueOrThrowArgs>(args: SelectSubset<T, VariantFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VariantClient<$Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Variant that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VariantFindFirstArgs} args - Arguments to find a Variant
+     * @example
+     * // Get one Variant
+     * const variant = await prisma.variant.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends VariantFindFirstArgs>(args?: SelectSubset<T, VariantFindFirstArgs<ExtArgs>>): Prisma__VariantClient<$Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Variant that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VariantFindFirstOrThrowArgs} args - Arguments to find a Variant
+     * @example
+     * // Get one Variant
+     * const variant = await prisma.variant.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends VariantFindFirstOrThrowArgs>(args?: SelectSubset<T, VariantFindFirstOrThrowArgs<ExtArgs>>): Prisma__VariantClient<$Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Variants that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VariantFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Variants
+     * const variants = await prisma.variant.findMany()
+     * 
+     * // Get first 10 Variants
+     * const variants = await prisma.variant.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const variantWithIdOnly = await prisma.variant.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends VariantFindManyArgs>(args?: SelectSubset<T, VariantFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Variant.
+     * @param {VariantCreateArgs} args - Arguments to create a Variant.
+     * @example
+     * // Create one Variant
+     * const Variant = await prisma.variant.create({
+     *   data: {
+     *     // ... data to create a Variant
+     *   }
+     * })
+     * 
+     */
+    create<T extends VariantCreateArgs>(args: SelectSubset<T, VariantCreateArgs<ExtArgs>>): Prisma__VariantClient<$Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Variants.
+     * @param {VariantCreateManyArgs} args - Arguments to create many Variants.
+     * @example
+     * // Create many Variants
+     * const variant = await prisma.variant.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends VariantCreateManyArgs>(args?: SelectSubset<T, VariantCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Variants and returns the data saved in the database.
+     * @param {VariantCreateManyAndReturnArgs} args - Arguments to create many Variants.
+     * @example
+     * // Create many Variants
+     * const variant = await prisma.variant.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Variants and only return the `id`
+     * const variantWithIdOnly = await prisma.variant.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends VariantCreateManyAndReturnArgs>(args?: SelectSubset<T, VariantCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Variant.
+     * @param {VariantDeleteArgs} args - Arguments to delete one Variant.
+     * @example
+     * // Delete one Variant
+     * const Variant = await prisma.variant.delete({
+     *   where: {
+     *     // ... filter to delete one Variant
+     *   }
+     * })
+     * 
+     */
+    delete<T extends VariantDeleteArgs>(args: SelectSubset<T, VariantDeleteArgs<ExtArgs>>): Prisma__VariantClient<$Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Variant.
+     * @param {VariantUpdateArgs} args - Arguments to update one Variant.
+     * @example
+     * // Update one Variant
+     * const variant = await prisma.variant.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends VariantUpdateArgs>(args: SelectSubset<T, VariantUpdateArgs<ExtArgs>>): Prisma__VariantClient<$Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Variants.
+     * @param {VariantDeleteManyArgs} args - Arguments to filter Variants to delete.
+     * @example
+     * // Delete a few Variants
+     * const { count } = await prisma.variant.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends VariantDeleteManyArgs>(args?: SelectSubset<T, VariantDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Variants.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VariantUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Variants
+     * const variant = await prisma.variant.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends VariantUpdateManyArgs>(args: SelectSubset<T, VariantUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Variants and returns the data updated in the database.
+     * @param {VariantUpdateManyAndReturnArgs} args - Arguments to update many Variants.
+     * @example
+     * // Update many Variants
+     * const variant = await prisma.variant.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Variants and only return the `id`
+     * const variantWithIdOnly = await prisma.variant.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends VariantUpdateManyAndReturnArgs>(args: SelectSubset<T, VariantUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Variant.
+     * @param {VariantUpsertArgs} args - Arguments to update or create a Variant.
+     * @example
+     * // Update or create a Variant
+     * const variant = await prisma.variant.upsert({
+     *   create: {
+     *     // ... data to create a Variant
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Variant we want to update
+     *   }
+     * })
+     */
+    upsert<T extends VariantUpsertArgs>(args: SelectSubset<T, VariantUpsertArgs<ExtArgs>>): Prisma__VariantClient<$Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Variants.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VariantCountArgs} args - Arguments to filter Variants to count.
+     * @example
+     * // Count the number of Variants
+     * const count = await prisma.variant.count({
+     *   where: {
+     *     // ... the filter for the Variants we want to count
+     *   }
+     * })
+    **/
+    count<T extends VariantCountArgs>(
+      args?: Subset<T, VariantCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], VariantCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Variant.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VariantAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends VariantAggregateArgs>(args: Subset<T, VariantAggregateArgs>): Prisma.PrismaPromise<GetVariantAggregateType<T>>
+
+    /**
+     * Group by Variant.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VariantGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends VariantGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: VariantGroupByArgs['orderBy'] }
+        : { orderBy?: VariantGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, VariantGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVariantGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Variant model
+   */
+  readonly fields: VariantFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Variant.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__VariantClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    cartItems<T extends Variant$cartItemsArgs<ExtArgs> = {}>(args?: Subset<T, Variant$cartItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CartItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    orderItems<T extends Variant$orderItemsArgs<ExtArgs> = {}>(args?: Subset<T, Variant$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Variant model
+   */
+  interface VariantFieldRefs {
+    readonly id: FieldRef<"Variant", 'String'>
+    readonly productId: FieldRef<"Variant", 'String'>
+    readonly name: FieldRef<"Variant", 'String'>
+    readonly position: FieldRef<"Variant", 'Int'>
+    readonly stock: FieldRef<"Variant", 'Int'>
+    readonly price: FieldRef<"Variant", 'Float'>
+    readonly createdAt: FieldRef<"Variant", 'DateTime'>
+    readonly updatedAt: FieldRef<"Variant", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Variant findUnique
+   */
+  export type VariantFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Variant
+     */
+    select?: VariantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Variant
+     */
+    omit?: VariantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantInclude<ExtArgs> | null
+    /**
+     * Filter, which Variant to fetch.
+     */
+    where: VariantWhereUniqueInput
+  }
+
+  /**
+   * Variant findUniqueOrThrow
+   */
+  export type VariantFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Variant
+     */
+    select?: VariantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Variant
+     */
+    omit?: VariantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantInclude<ExtArgs> | null
+    /**
+     * Filter, which Variant to fetch.
+     */
+    where: VariantWhereUniqueInput
+  }
+
+  /**
+   * Variant findFirst
+   */
+  export type VariantFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Variant
+     */
+    select?: VariantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Variant
+     */
+    omit?: VariantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantInclude<ExtArgs> | null
+    /**
+     * Filter, which Variant to fetch.
+     */
+    where?: VariantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Variants to fetch.
+     */
+    orderBy?: VariantOrderByWithRelationInput | VariantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Variants.
+     */
+    cursor?: VariantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Variants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Variants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Variants.
+     */
+    distinct?: VariantScalarFieldEnum | VariantScalarFieldEnum[]
+  }
+
+  /**
+   * Variant findFirstOrThrow
+   */
+  export type VariantFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Variant
+     */
+    select?: VariantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Variant
+     */
+    omit?: VariantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantInclude<ExtArgs> | null
+    /**
+     * Filter, which Variant to fetch.
+     */
+    where?: VariantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Variants to fetch.
+     */
+    orderBy?: VariantOrderByWithRelationInput | VariantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Variants.
+     */
+    cursor?: VariantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Variants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Variants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Variants.
+     */
+    distinct?: VariantScalarFieldEnum | VariantScalarFieldEnum[]
+  }
+
+  /**
+   * Variant findMany
+   */
+  export type VariantFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Variant
+     */
+    select?: VariantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Variant
+     */
+    omit?: VariantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantInclude<ExtArgs> | null
+    /**
+     * Filter, which Variants to fetch.
+     */
+    where?: VariantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Variants to fetch.
+     */
+    orderBy?: VariantOrderByWithRelationInput | VariantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Variants.
+     */
+    cursor?: VariantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Variants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Variants.
+     */
+    skip?: number
+    distinct?: VariantScalarFieldEnum | VariantScalarFieldEnum[]
+  }
+
+  /**
+   * Variant create
+   */
+  export type VariantCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Variant
+     */
+    select?: VariantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Variant
+     */
+    omit?: VariantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Variant.
+     */
+    data: XOR<VariantCreateInput, VariantUncheckedCreateInput>
+  }
+
+  /**
+   * Variant createMany
+   */
+  export type VariantCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Variants.
+     */
+    data: VariantCreateManyInput | VariantCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Variant createManyAndReturn
+   */
+  export type VariantCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Variant
+     */
+    select?: VariantSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Variant
+     */
+    omit?: VariantOmit<ExtArgs> | null
+    /**
+     * The data used to create many Variants.
+     */
+    data: VariantCreateManyInput | VariantCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Variant update
+   */
+  export type VariantUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Variant
+     */
+    select?: VariantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Variant
+     */
+    omit?: VariantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Variant.
+     */
+    data: XOR<VariantUpdateInput, VariantUncheckedUpdateInput>
+    /**
+     * Choose, which Variant to update.
+     */
+    where: VariantWhereUniqueInput
+  }
+
+  /**
+   * Variant updateMany
+   */
+  export type VariantUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Variants.
+     */
+    data: XOR<VariantUpdateManyMutationInput, VariantUncheckedUpdateManyInput>
+    /**
+     * Filter which Variants to update
+     */
+    where?: VariantWhereInput
+    /**
+     * Limit how many Variants to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Variant updateManyAndReturn
+   */
+  export type VariantUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Variant
+     */
+    select?: VariantSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Variant
+     */
+    omit?: VariantOmit<ExtArgs> | null
+    /**
+     * The data used to update Variants.
+     */
+    data: XOR<VariantUpdateManyMutationInput, VariantUncheckedUpdateManyInput>
+    /**
+     * Filter which Variants to update
+     */
+    where?: VariantWhereInput
+    /**
+     * Limit how many Variants to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Variant upsert
+   */
+  export type VariantUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Variant
+     */
+    select?: VariantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Variant
+     */
+    omit?: VariantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Variant to update in case it exists.
+     */
+    where: VariantWhereUniqueInput
+    /**
+     * In case the Variant found by the `where` argument doesn't exist, create a new Variant with this data.
+     */
+    create: XOR<VariantCreateInput, VariantUncheckedCreateInput>
+    /**
+     * In case the Variant was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<VariantUpdateInput, VariantUncheckedUpdateInput>
+  }
+
+  /**
+   * Variant delete
+   */
+  export type VariantDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Variant
+     */
+    select?: VariantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Variant
+     */
+    omit?: VariantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantInclude<ExtArgs> | null
+    /**
+     * Filter which Variant to delete.
+     */
+    where: VariantWhereUniqueInput
+  }
+
+  /**
+   * Variant deleteMany
+   */
+  export type VariantDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Variants to delete
+     */
+    where?: VariantWhereInput
+    /**
+     * Limit how many Variants to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Variant.cartItems
+   */
+  export type Variant$cartItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CartItem
+     */
+    select?: CartItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CartItem
+     */
+    omit?: CartItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CartItemInclude<ExtArgs> | null
+    where?: CartItemWhereInput
+    orderBy?: CartItemOrderByWithRelationInput | CartItemOrderByWithRelationInput[]
+    cursor?: CartItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CartItemScalarFieldEnum | CartItemScalarFieldEnum[]
+  }
+
+  /**
+   * Variant.orderItems
+   */
+  export type Variant$orderItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderItem
+     */
+    select?: OrderItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderItem
+     */
+    omit?: OrderItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderItemInclude<ExtArgs> | null
+    where?: OrderItemWhereInput
+    orderBy?: OrderItemOrderByWithRelationInput | OrderItemOrderByWithRelationInput[]
+    cursor?: OrderItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrderItemScalarFieldEnum | OrderItemScalarFieldEnum[]
+  }
+
+  /**
+   * Variant without action
+   */
+  export type VariantDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Variant
+     */
+    select?: VariantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Variant
+     */
+    omit?: VariantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model VariantSet
+   */
+
+  export type AggregateVariantSet = {
+    _count: VariantSetCountAggregateOutputType | null
+    _min: VariantSetMinAggregateOutputType | null
+    _max: VariantSetMaxAggregateOutputType | null
+  }
+
+  export type VariantSetMinAggregateOutputType = {
+    id: string | null
+    storefront: $Enums.Storefront | null
+    name: string | null
+    label: string | null
+    sizingType: $Enums.SizingType | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type VariantSetMaxAggregateOutputType = {
+    id: string | null
+    storefront: $Enums.Storefront | null
+    name: string | null
+    label: string | null
+    sizingType: $Enums.SizingType | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type VariantSetCountAggregateOutputType = {
+    id: number
+    storefront: number
+    name: number
+    label: number
+    options: number
+    sizingType: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type VariantSetMinAggregateInputType = {
+    id?: true
+    storefront?: true
+    name?: true
+    label?: true
+    sizingType?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type VariantSetMaxAggregateInputType = {
+    id?: true
+    storefront?: true
+    name?: true
+    label?: true
+    sizingType?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type VariantSetCountAggregateInputType = {
+    id?: true
+    storefront?: true
+    name?: true
+    label?: true
+    options?: true
+    sizingType?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type VariantSetAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VariantSet to aggregate.
+     */
+    where?: VariantSetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VariantSets to fetch.
+     */
+    orderBy?: VariantSetOrderByWithRelationInput | VariantSetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: VariantSetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VariantSets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VariantSets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned VariantSets
+    **/
+    _count?: true | VariantSetCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: VariantSetMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: VariantSetMaxAggregateInputType
+  }
+
+  export type GetVariantSetAggregateType<T extends VariantSetAggregateArgs> = {
+        [P in keyof T & keyof AggregateVariantSet]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateVariantSet[P]>
+      : GetScalarType<T[P], AggregateVariantSet[P]>
+  }
+
+
+
+
+  export type VariantSetGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VariantSetWhereInput
+    orderBy?: VariantSetOrderByWithAggregationInput | VariantSetOrderByWithAggregationInput[]
+    by: VariantSetScalarFieldEnum[] | VariantSetScalarFieldEnum
+    having?: VariantSetScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: VariantSetCountAggregateInputType | true
+    _min?: VariantSetMinAggregateInputType
+    _max?: VariantSetMaxAggregateInputType
+  }
+
+  export type VariantSetGroupByOutputType = {
+    id: string
+    storefront: $Enums.Storefront
+    name: string
+    label: string
+    options: string[]
+    sizingType: $Enums.SizingType | null
+    createdAt: Date
+    updatedAt: Date
+    _count: VariantSetCountAggregateOutputType | null
+    _min: VariantSetMinAggregateOutputType | null
+    _max: VariantSetMaxAggregateOutputType | null
+  }
+
+  type GetVariantSetGroupByPayload<T extends VariantSetGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<VariantSetGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof VariantSetGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], VariantSetGroupByOutputType[P]>
+            : GetScalarType<T[P], VariantSetGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type VariantSetSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    storefront?: boolean
+    name?: boolean
+    label?: boolean
+    options?: boolean
+    sizingType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    products?: boolean | VariantSet$productsArgs<ExtArgs>
+    _count?: boolean | VariantSetCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["variantSet"]>
+
+  export type VariantSetSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    storefront?: boolean
+    name?: boolean
+    label?: boolean
+    options?: boolean
+    sizingType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["variantSet"]>
+
+  export type VariantSetSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    storefront?: boolean
+    name?: boolean
+    label?: boolean
+    options?: boolean
+    sizingType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["variantSet"]>
+
+  export type VariantSetSelectScalar = {
+    id?: boolean
+    storefront?: boolean
+    name?: boolean
+    label?: boolean
+    options?: boolean
+    sizingType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type VariantSetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "storefront" | "name" | "label" | "options" | "sizingType" | "createdAt" | "updatedAt", ExtArgs["result"]["variantSet"]>
+  export type VariantSetInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    products?: boolean | VariantSet$productsArgs<ExtArgs>
+    _count?: boolean | VariantSetCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type VariantSetIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type VariantSetIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $VariantSetPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "VariantSet"
+    objects: {
+      products: Prisma.$ProductPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      storefront: $Enums.Storefront
+      name: string
+      /**
+       * What Customers see the options as, such as "Size".
+       */
+      label: string
+      options: string[]
+      /**
+       * The old size chart this set was copied from, kept for Lorace until Phase 2 (ADR 0007).
+       */
+      sizingType: $Enums.SizingType | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["variantSet"]>
+    composites: {}
+  }
+
+  type VariantSetGetPayload<S extends boolean | null | undefined | VariantSetDefaultArgs> = $Result.GetResult<Prisma.$VariantSetPayload, S>
+
+  type VariantSetCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<VariantSetFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: VariantSetCountAggregateInputType | true
+    }
+
+  export interface VariantSetDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['VariantSet'], meta: { name: 'VariantSet' } }
+    /**
+     * Find zero or one VariantSet that matches the filter.
+     * @param {VariantSetFindUniqueArgs} args - Arguments to find a VariantSet
+     * @example
+     * // Get one VariantSet
+     * const variantSet = await prisma.variantSet.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends VariantSetFindUniqueArgs>(args: SelectSubset<T, VariantSetFindUniqueArgs<ExtArgs>>): Prisma__VariantSetClient<$Result.GetResult<Prisma.$VariantSetPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one VariantSet that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {VariantSetFindUniqueOrThrowArgs} args - Arguments to find a VariantSet
+     * @example
+     * // Get one VariantSet
+     * const variantSet = await prisma.variantSet.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends VariantSetFindUniqueOrThrowArgs>(args: SelectSubset<T, VariantSetFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VariantSetClient<$Result.GetResult<Prisma.$VariantSetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VariantSet that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VariantSetFindFirstArgs} args - Arguments to find a VariantSet
+     * @example
+     * // Get one VariantSet
+     * const variantSet = await prisma.variantSet.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends VariantSetFindFirstArgs>(args?: SelectSubset<T, VariantSetFindFirstArgs<ExtArgs>>): Prisma__VariantSetClient<$Result.GetResult<Prisma.$VariantSetPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VariantSet that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VariantSetFindFirstOrThrowArgs} args - Arguments to find a VariantSet
+     * @example
+     * // Get one VariantSet
+     * const variantSet = await prisma.variantSet.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends VariantSetFindFirstOrThrowArgs>(args?: SelectSubset<T, VariantSetFindFirstOrThrowArgs<ExtArgs>>): Prisma__VariantSetClient<$Result.GetResult<Prisma.$VariantSetPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more VariantSets that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VariantSetFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all VariantSets
+     * const variantSets = await prisma.variantSet.findMany()
+     * 
+     * // Get first 10 VariantSets
+     * const variantSets = await prisma.variantSet.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const variantSetWithIdOnly = await prisma.variantSet.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends VariantSetFindManyArgs>(args?: SelectSubset<T, VariantSetFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VariantSetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a VariantSet.
+     * @param {VariantSetCreateArgs} args - Arguments to create a VariantSet.
+     * @example
+     * // Create one VariantSet
+     * const VariantSet = await prisma.variantSet.create({
+     *   data: {
+     *     // ... data to create a VariantSet
+     *   }
+     * })
+     * 
+     */
+    create<T extends VariantSetCreateArgs>(args: SelectSubset<T, VariantSetCreateArgs<ExtArgs>>): Prisma__VariantSetClient<$Result.GetResult<Prisma.$VariantSetPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many VariantSets.
+     * @param {VariantSetCreateManyArgs} args - Arguments to create many VariantSets.
+     * @example
+     * // Create many VariantSets
+     * const variantSet = await prisma.variantSet.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends VariantSetCreateManyArgs>(args?: SelectSubset<T, VariantSetCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many VariantSets and returns the data saved in the database.
+     * @param {VariantSetCreateManyAndReturnArgs} args - Arguments to create many VariantSets.
+     * @example
+     * // Create many VariantSets
+     * const variantSet = await prisma.variantSet.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many VariantSets and only return the `id`
+     * const variantSetWithIdOnly = await prisma.variantSet.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends VariantSetCreateManyAndReturnArgs>(args?: SelectSubset<T, VariantSetCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VariantSetPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a VariantSet.
+     * @param {VariantSetDeleteArgs} args - Arguments to delete one VariantSet.
+     * @example
+     * // Delete one VariantSet
+     * const VariantSet = await prisma.variantSet.delete({
+     *   where: {
+     *     // ... filter to delete one VariantSet
+     *   }
+     * })
+     * 
+     */
+    delete<T extends VariantSetDeleteArgs>(args: SelectSubset<T, VariantSetDeleteArgs<ExtArgs>>): Prisma__VariantSetClient<$Result.GetResult<Prisma.$VariantSetPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one VariantSet.
+     * @param {VariantSetUpdateArgs} args - Arguments to update one VariantSet.
+     * @example
+     * // Update one VariantSet
+     * const variantSet = await prisma.variantSet.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends VariantSetUpdateArgs>(args: SelectSubset<T, VariantSetUpdateArgs<ExtArgs>>): Prisma__VariantSetClient<$Result.GetResult<Prisma.$VariantSetPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more VariantSets.
+     * @param {VariantSetDeleteManyArgs} args - Arguments to filter VariantSets to delete.
+     * @example
+     * // Delete a few VariantSets
+     * const { count } = await prisma.variantSet.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends VariantSetDeleteManyArgs>(args?: SelectSubset<T, VariantSetDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VariantSets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VariantSetUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many VariantSets
+     * const variantSet = await prisma.variantSet.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends VariantSetUpdateManyArgs>(args: SelectSubset<T, VariantSetUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VariantSets and returns the data updated in the database.
+     * @param {VariantSetUpdateManyAndReturnArgs} args - Arguments to update many VariantSets.
+     * @example
+     * // Update many VariantSets
+     * const variantSet = await prisma.variantSet.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more VariantSets and only return the `id`
+     * const variantSetWithIdOnly = await prisma.variantSet.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends VariantSetUpdateManyAndReturnArgs>(args: SelectSubset<T, VariantSetUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VariantSetPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one VariantSet.
+     * @param {VariantSetUpsertArgs} args - Arguments to update or create a VariantSet.
+     * @example
+     * // Update or create a VariantSet
+     * const variantSet = await prisma.variantSet.upsert({
+     *   create: {
+     *     // ... data to create a VariantSet
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the VariantSet we want to update
+     *   }
+     * })
+     */
+    upsert<T extends VariantSetUpsertArgs>(args: SelectSubset<T, VariantSetUpsertArgs<ExtArgs>>): Prisma__VariantSetClient<$Result.GetResult<Prisma.$VariantSetPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of VariantSets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VariantSetCountArgs} args - Arguments to filter VariantSets to count.
+     * @example
+     * // Count the number of VariantSets
+     * const count = await prisma.variantSet.count({
+     *   where: {
+     *     // ... the filter for the VariantSets we want to count
+     *   }
+     * })
+    **/
+    count<T extends VariantSetCountArgs>(
+      args?: Subset<T, VariantSetCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], VariantSetCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a VariantSet.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VariantSetAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends VariantSetAggregateArgs>(args: Subset<T, VariantSetAggregateArgs>): Prisma.PrismaPromise<GetVariantSetAggregateType<T>>
+
+    /**
+     * Group by VariantSet.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VariantSetGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends VariantSetGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: VariantSetGroupByArgs['orderBy'] }
+        : { orderBy?: VariantSetGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, VariantSetGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVariantSetGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the VariantSet model
+   */
+  readonly fields: VariantSetFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for VariantSet.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__VariantSetClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    products<T extends VariantSet$productsArgs<ExtArgs> = {}>(args?: Subset<T, VariantSet$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the VariantSet model
+   */
+  interface VariantSetFieldRefs {
+    readonly id: FieldRef<"VariantSet", 'String'>
+    readonly storefront: FieldRef<"VariantSet", 'Storefront'>
+    readonly name: FieldRef<"VariantSet", 'String'>
+    readonly label: FieldRef<"VariantSet", 'String'>
+    readonly options: FieldRef<"VariantSet", 'String[]'>
+    readonly sizingType: FieldRef<"VariantSet", 'SizingType'>
+    readonly createdAt: FieldRef<"VariantSet", 'DateTime'>
+    readonly updatedAt: FieldRef<"VariantSet", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * VariantSet findUnique
+   */
+  export type VariantSetFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VariantSet
+     */
+    select?: VariantSetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VariantSet
+     */
+    omit?: VariantSetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantSetInclude<ExtArgs> | null
+    /**
+     * Filter, which VariantSet to fetch.
+     */
+    where: VariantSetWhereUniqueInput
+  }
+
+  /**
+   * VariantSet findUniqueOrThrow
+   */
+  export type VariantSetFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VariantSet
+     */
+    select?: VariantSetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VariantSet
+     */
+    omit?: VariantSetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantSetInclude<ExtArgs> | null
+    /**
+     * Filter, which VariantSet to fetch.
+     */
+    where: VariantSetWhereUniqueInput
+  }
+
+  /**
+   * VariantSet findFirst
+   */
+  export type VariantSetFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VariantSet
+     */
+    select?: VariantSetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VariantSet
+     */
+    omit?: VariantSetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantSetInclude<ExtArgs> | null
+    /**
+     * Filter, which VariantSet to fetch.
+     */
+    where?: VariantSetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VariantSets to fetch.
+     */
+    orderBy?: VariantSetOrderByWithRelationInput | VariantSetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VariantSets.
+     */
+    cursor?: VariantSetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VariantSets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VariantSets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VariantSets.
+     */
+    distinct?: VariantSetScalarFieldEnum | VariantSetScalarFieldEnum[]
+  }
+
+  /**
+   * VariantSet findFirstOrThrow
+   */
+  export type VariantSetFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VariantSet
+     */
+    select?: VariantSetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VariantSet
+     */
+    omit?: VariantSetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantSetInclude<ExtArgs> | null
+    /**
+     * Filter, which VariantSet to fetch.
+     */
+    where?: VariantSetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VariantSets to fetch.
+     */
+    orderBy?: VariantSetOrderByWithRelationInput | VariantSetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VariantSets.
+     */
+    cursor?: VariantSetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VariantSets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VariantSets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VariantSets.
+     */
+    distinct?: VariantSetScalarFieldEnum | VariantSetScalarFieldEnum[]
+  }
+
+  /**
+   * VariantSet findMany
+   */
+  export type VariantSetFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VariantSet
+     */
+    select?: VariantSetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VariantSet
+     */
+    omit?: VariantSetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantSetInclude<ExtArgs> | null
+    /**
+     * Filter, which VariantSets to fetch.
+     */
+    where?: VariantSetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VariantSets to fetch.
+     */
+    orderBy?: VariantSetOrderByWithRelationInput | VariantSetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing VariantSets.
+     */
+    cursor?: VariantSetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VariantSets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VariantSets.
+     */
+    skip?: number
+    distinct?: VariantSetScalarFieldEnum | VariantSetScalarFieldEnum[]
+  }
+
+  /**
+   * VariantSet create
+   */
+  export type VariantSetCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VariantSet
+     */
+    select?: VariantSetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VariantSet
+     */
+    omit?: VariantSetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantSetInclude<ExtArgs> | null
+    /**
+     * The data needed to create a VariantSet.
+     */
+    data: XOR<VariantSetCreateInput, VariantSetUncheckedCreateInput>
+  }
+
+  /**
+   * VariantSet createMany
+   */
+  export type VariantSetCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many VariantSets.
+     */
+    data: VariantSetCreateManyInput | VariantSetCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * VariantSet createManyAndReturn
+   */
+  export type VariantSetCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VariantSet
+     */
+    select?: VariantSetSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VariantSet
+     */
+    omit?: VariantSetOmit<ExtArgs> | null
+    /**
+     * The data used to create many VariantSets.
+     */
+    data: VariantSetCreateManyInput | VariantSetCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * VariantSet update
+   */
+  export type VariantSetUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VariantSet
+     */
+    select?: VariantSetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VariantSet
+     */
+    omit?: VariantSetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantSetInclude<ExtArgs> | null
+    /**
+     * The data needed to update a VariantSet.
+     */
+    data: XOR<VariantSetUpdateInput, VariantSetUncheckedUpdateInput>
+    /**
+     * Choose, which VariantSet to update.
+     */
+    where: VariantSetWhereUniqueInput
+  }
+
+  /**
+   * VariantSet updateMany
+   */
+  export type VariantSetUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update VariantSets.
+     */
+    data: XOR<VariantSetUpdateManyMutationInput, VariantSetUncheckedUpdateManyInput>
+    /**
+     * Filter which VariantSets to update
+     */
+    where?: VariantSetWhereInput
+    /**
+     * Limit how many VariantSets to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * VariantSet updateManyAndReturn
+   */
+  export type VariantSetUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VariantSet
+     */
+    select?: VariantSetSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VariantSet
+     */
+    omit?: VariantSetOmit<ExtArgs> | null
+    /**
+     * The data used to update VariantSets.
+     */
+    data: XOR<VariantSetUpdateManyMutationInput, VariantSetUncheckedUpdateManyInput>
+    /**
+     * Filter which VariantSets to update
+     */
+    where?: VariantSetWhereInput
+    /**
+     * Limit how many VariantSets to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * VariantSet upsert
+   */
+  export type VariantSetUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VariantSet
+     */
+    select?: VariantSetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VariantSet
+     */
+    omit?: VariantSetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantSetInclude<ExtArgs> | null
+    /**
+     * The filter to search for the VariantSet to update in case it exists.
+     */
+    where: VariantSetWhereUniqueInput
+    /**
+     * In case the VariantSet found by the `where` argument doesn't exist, create a new VariantSet with this data.
+     */
+    create: XOR<VariantSetCreateInput, VariantSetUncheckedCreateInput>
+    /**
+     * In case the VariantSet was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<VariantSetUpdateInput, VariantSetUncheckedUpdateInput>
+  }
+
+  /**
+   * VariantSet delete
+   */
+  export type VariantSetDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VariantSet
+     */
+    select?: VariantSetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VariantSet
+     */
+    omit?: VariantSetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantSetInclude<ExtArgs> | null
+    /**
+     * Filter which VariantSet to delete.
+     */
+    where: VariantSetWhereUniqueInput
+  }
+
+  /**
+   * VariantSet deleteMany
+   */
+  export type VariantSetDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VariantSets to delete
+     */
+    where?: VariantSetWhereInput
+    /**
+     * Limit how many VariantSets to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * VariantSet.products
+   */
+  export type VariantSet$productsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Product
+     */
+    select?: ProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Product
+     */
+    omit?: ProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductInclude<ExtArgs> | null
+    where?: ProductWhereInput
+    orderBy?: ProductOrderByWithRelationInput | ProductOrderByWithRelationInput[]
+    cursor?: ProductWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductScalarFieldEnum | ProductScalarFieldEnum[]
+  }
+
+  /**
+   * VariantSet without action
+   */
+  export type VariantSetDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VariantSet
+     */
+    select?: VariantSetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VariantSet
+     */
+    omit?: VariantSetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantSetInclude<ExtArgs> | null
   }
 
 
@@ -12839,6 +15486,7 @@ export namespace Prisma {
     priceAtTimeOfAddition: number | null
     cartId: string | null
     productId: string | null
+    variantId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -12850,6 +15498,7 @@ export namespace Prisma {
     priceAtTimeOfAddition: number | null
     cartId: string | null
     productId: string | null
+    variantId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -12861,6 +15510,7 @@ export namespace Prisma {
     priceAtTimeOfAddition: number
     cartId: number
     productId: number
+    variantId: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -12884,6 +15534,7 @@ export namespace Prisma {
     priceAtTimeOfAddition?: true
     cartId?: true
     productId?: true
+    variantId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -12895,6 +15546,7 @@ export namespace Prisma {
     priceAtTimeOfAddition?: true
     cartId?: true
     productId?: true
+    variantId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -12906,6 +15558,7 @@ export namespace Prisma {
     priceAtTimeOfAddition?: true
     cartId?: true
     productId?: true
+    variantId?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -13004,6 +15657,7 @@ export namespace Prisma {
     priceAtTimeOfAddition: number | null
     cartId: string
     productId: string
+    variantId: string | null
     createdAt: Date
     updatedAt: Date
     _count: CartItemCountAggregateOutputType | null
@@ -13034,10 +15688,12 @@ export namespace Prisma {
     priceAtTimeOfAddition?: boolean
     cartId?: boolean
     productId?: boolean
+    variantId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     cart?: boolean | CartDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    variant?: boolean | CartItem$variantArgs<ExtArgs>
   }, ExtArgs["result"]["cartItem"]>
 
   export type CartItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -13047,10 +15703,12 @@ export namespace Prisma {
     priceAtTimeOfAddition?: boolean
     cartId?: boolean
     productId?: boolean
+    variantId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     cart?: boolean | CartDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    variant?: boolean | CartItem$variantArgs<ExtArgs>
   }, ExtArgs["result"]["cartItem"]>
 
   export type CartItemSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -13060,10 +15718,12 @@ export namespace Prisma {
     priceAtTimeOfAddition?: boolean
     cartId?: boolean
     productId?: boolean
+    variantId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     cart?: boolean | CartDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    variant?: boolean | CartItem$variantArgs<ExtArgs>
   }, ExtArgs["result"]["cartItem"]>
 
   export type CartItemSelectScalar = {
@@ -13073,22 +15733,26 @@ export namespace Prisma {
     priceAtTimeOfAddition?: boolean
     cartId?: boolean
     productId?: boolean
+    variantId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type CartItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "quantity" | "size" | "priceAtTimeOfAddition" | "cartId" | "productId" | "createdAt" | "updatedAt", ExtArgs["result"]["cartItem"]>
+  export type CartItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "quantity" | "size" | "priceAtTimeOfAddition" | "cartId" | "productId" | "variantId" | "createdAt" | "updatedAt", ExtArgs["result"]["cartItem"]>
   export type CartItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cart?: boolean | CartDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    variant?: boolean | CartItem$variantArgs<ExtArgs>
   }
   export type CartItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cart?: boolean | CartDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    variant?: boolean | CartItem$variantArgs<ExtArgs>
   }
   export type CartItemIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cart?: boolean | CartDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    variant?: boolean | CartItem$variantArgs<ExtArgs>
   }
 
   export type $CartItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13096,6 +15760,7 @@ export namespace Prisma {
     objects: {
       cart: Prisma.$CartPayload<ExtArgs>
       product: Prisma.$ProductPayload<ExtArgs>
+      variant: Prisma.$VariantPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -13104,6 +15769,10 @@ export namespace Prisma {
       priceAtTimeOfAddition: number | null
       cartId: string
       productId: string
+      /**
+       * The Variant bought; written by Storefronts from Phase 2 (ADR 0007). size keeps the text.
+       */
+      variantId: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["cartItem"]>
@@ -13502,6 +16171,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     cart<T extends CartDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CartDefaultArgs<ExtArgs>>): Prisma__CartClient<$Result.GetResult<Prisma.$CartPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    variant<T extends CartItem$variantArgs<ExtArgs> = {}>(args?: Subset<T, CartItem$variantArgs<ExtArgs>>): Prisma__VariantClient<$Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -13537,6 +16207,7 @@ export namespace Prisma {
     readonly priceAtTimeOfAddition: FieldRef<"CartItem", 'Float'>
     readonly cartId: FieldRef<"CartItem", 'String'>
     readonly productId: FieldRef<"CartItem", 'String'>
+    readonly variantId: FieldRef<"CartItem", 'String'>
     readonly createdAt: FieldRef<"CartItem", 'DateTime'>
     readonly updatedAt: FieldRef<"CartItem", 'DateTime'>
   }
@@ -13932,6 +16603,25 @@ export namespace Prisma {
      * Limit how many CartItems to delete.
      */
     limit?: number
+  }
+
+  /**
+   * CartItem.variant
+   */
+  export type CartItem$variantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Variant
+     */
+    select?: VariantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Variant
+     */
+    omit?: VariantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantInclude<ExtArgs> | null
+    where?: VariantWhereInput
   }
 
   /**
@@ -15277,6 +17967,7 @@ export namespace Prisma {
     orderId: string | null
     productId: string | null
     priceAtTimeOfOrder: number | null
+    variantId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -15288,6 +17979,7 @@ export namespace Prisma {
     orderId: string | null
     productId: string | null
     priceAtTimeOfOrder: number | null
+    variantId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -15299,6 +17991,7 @@ export namespace Prisma {
     orderId: number
     productId: number
     priceAtTimeOfOrder: number
+    variantId: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -15322,6 +18015,7 @@ export namespace Prisma {
     orderId?: true
     productId?: true
     priceAtTimeOfOrder?: true
+    variantId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -15333,6 +18027,7 @@ export namespace Prisma {
     orderId?: true
     productId?: true
     priceAtTimeOfOrder?: true
+    variantId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -15344,6 +18039,7 @@ export namespace Prisma {
     orderId?: true
     productId?: true
     priceAtTimeOfOrder?: true
+    variantId?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -15442,6 +18138,7 @@ export namespace Prisma {
     orderId: string
     productId: string
     priceAtTimeOfOrder: number | null
+    variantId: string | null
     createdAt: Date
     updatedAt: Date
     _count: OrderItemCountAggregateOutputType | null
@@ -15472,10 +18169,12 @@ export namespace Prisma {
     orderId?: boolean
     productId?: boolean
     priceAtTimeOfOrder?: boolean
+    variantId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     order?: boolean | OrderDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    variant?: boolean | OrderItem$variantArgs<ExtArgs>
   }, ExtArgs["result"]["orderItem"]>
 
   export type OrderItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -15485,10 +18184,12 @@ export namespace Prisma {
     orderId?: boolean
     productId?: boolean
     priceAtTimeOfOrder?: boolean
+    variantId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     order?: boolean | OrderDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    variant?: boolean | OrderItem$variantArgs<ExtArgs>
   }, ExtArgs["result"]["orderItem"]>
 
   export type OrderItemSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -15498,10 +18199,12 @@ export namespace Prisma {
     orderId?: boolean
     productId?: boolean
     priceAtTimeOfOrder?: boolean
+    variantId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     order?: boolean | OrderDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    variant?: boolean | OrderItem$variantArgs<ExtArgs>
   }, ExtArgs["result"]["orderItem"]>
 
   export type OrderItemSelectScalar = {
@@ -15511,22 +18214,26 @@ export namespace Prisma {
     orderId?: boolean
     productId?: boolean
     priceAtTimeOfOrder?: boolean
+    variantId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type OrderItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "quantity" | "size" | "orderId" | "productId" | "priceAtTimeOfOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["orderItem"]>
+  export type OrderItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "quantity" | "size" | "orderId" | "productId" | "priceAtTimeOfOrder" | "variantId" | "createdAt" | "updatedAt", ExtArgs["result"]["orderItem"]>
   export type OrderItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | OrderDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    variant?: boolean | OrderItem$variantArgs<ExtArgs>
   }
   export type OrderItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | OrderDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    variant?: boolean | OrderItem$variantArgs<ExtArgs>
   }
   export type OrderItemIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | OrderDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    variant?: boolean | OrderItem$variantArgs<ExtArgs>
   }
 
   export type $OrderItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -15534,6 +18241,7 @@ export namespace Prisma {
     objects: {
       order: Prisma.$OrderPayload<ExtArgs>
       product: Prisma.$ProductPayload<ExtArgs>
+      variant: Prisma.$VariantPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -15542,6 +18250,10 @@ export namespace Prisma {
       orderId: string
       productId: string
       priceAtTimeOfOrder: number | null
+      /**
+       * The Variant bought; written by Storefronts from Phase 2 (ADR 0007). size keeps the text.
+       */
+      variantId: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["orderItem"]>
@@ -15940,6 +18652,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     order<T extends OrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrderDefaultArgs<ExtArgs>>): Prisma__OrderClient<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    variant<T extends OrderItem$variantArgs<ExtArgs> = {}>(args?: Subset<T, OrderItem$variantArgs<ExtArgs>>): Prisma__VariantClient<$Result.GetResult<Prisma.$VariantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15975,6 +18688,7 @@ export namespace Prisma {
     readonly orderId: FieldRef<"OrderItem", 'String'>
     readonly productId: FieldRef<"OrderItem", 'String'>
     readonly priceAtTimeOfOrder: FieldRef<"OrderItem", 'Float'>
+    readonly variantId: FieldRef<"OrderItem", 'String'>
     readonly createdAt: FieldRef<"OrderItem", 'DateTime'>
     readonly updatedAt: FieldRef<"OrderItem", 'DateTime'>
   }
@@ -16370,6 +19084,25 @@ export namespace Prisma {
      * Limit how many OrderItems to delete.
      */
     limit?: number
+  }
+
+  /**
+   * OrderItem.variant
+   */
+  export type OrderItem$variantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Variant
+     */
+    select?: VariantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Variant
+     */
+    omit?: VariantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VariantInclude<ExtArgs> | null
+    where?: VariantWhereInput
   }
 
   /**
@@ -19848,10 +22581,39 @@ export namespace Prisma {
     subCategoryId: 'subCategoryId',
     salePercent: 'salePercent',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    variantSetId: 'variantSetId'
   };
 
   export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
+  export const VariantScalarFieldEnum: {
+    id: 'id',
+    productId: 'productId',
+    name: 'name',
+    position: 'position',
+    stock: 'stock',
+    price: 'price',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type VariantScalarFieldEnum = (typeof VariantScalarFieldEnum)[keyof typeof VariantScalarFieldEnum]
+
+
+  export const VariantSetScalarFieldEnum: {
+    id: 'id',
+    storefront: 'storefront',
+    name: 'name',
+    label: 'label',
+    options: 'options',
+    sizingType: 'sizingType',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type VariantSetScalarFieldEnum = (typeof VariantSetScalarFieldEnum)[keyof typeof VariantSetScalarFieldEnum]
 
 
   export const ProductImageScalarFieldEnum: {
@@ -19904,6 +22666,7 @@ export namespace Prisma {
     priceAtTimeOfAddition: 'priceAtTimeOfAddition',
     cartId: 'cartId',
     productId: 'productId',
+    variantId: 'variantId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -19938,6 +22701,7 @@ export namespace Prisma {
     orderId: 'orderId',
     productId: 'productId',
     priceAtTimeOfOrder: 'priceAtTimeOfOrder',
+    variantId: 'variantId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -20484,6 +23248,7 @@ export namespace Prisma {
     salePercent?: FloatFilter<"Product"> | number
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
+    variantSetId?: UuidNullableFilter<"Product"> | string | null
     category?: XOR<CategoryScalarRelationFilter, CategoryWhereInput>
     subCategory?: XOR<SubCategoryNullableScalarRelationFilter, SubCategoryWhereInput> | null
     featuredProduct?: XOR<FeaturedProductNullableScalarRelationFilter, FeaturedProductWhereInput> | null
@@ -20491,6 +23256,8 @@ export namespace Prisma {
     orderItems?: OrderItemListRelationFilter
     reviews?: ReviewListRelationFilter
     images?: ProductImageListRelationFilter
+    variants?: VariantListRelationFilter
+    variantSet?: XOR<VariantSetNullableScalarRelationFilter, VariantSetWhereInput> | null
   }
 
   export type ProductOrderByWithRelationInput = {
@@ -20508,6 +23275,7 @@ export namespace Prisma {
     salePercent?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    variantSetId?: SortOrderInput | SortOrder
     category?: CategoryOrderByWithRelationInput
     subCategory?: SubCategoryOrderByWithRelationInput
     featuredProduct?: FeaturedProductOrderByWithRelationInput
@@ -20515,6 +23283,8 @@ export namespace Prisma {
     orderItems?: OrderItemOrderByRelationAggregateInput
     reviews?: ReviewOrderByRelationAggregateInput
     images?: ProductImageOrderByRelationAggregateInput
+    variants?: VariantOrderByRelationAggregateInput
+    variantSet?: VariantSetOrderByWithRelationInput
   }
 
   export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -20535,6 +23305,7 @@ export namespace Prisma {
     salePercent?: FloatFilter<"Product"> | number
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
+    variantSetId?: UuidNullableFilter<"Product"> | string | null
     category?: XOR<CategoryScalarRelationFilter, CategoryWhereInput>
     subCategory?: XOR<SubCategoryNullableScalarRelationFilter, SubCategoryWhereInput> | null
     featuredProduct?: XOR<FeaturedProductNullableScalarRelationFilter, FeaturedProductWhereInput> | null
@@ -20542,6 +23313,8 @@ export namespace Prisma {
     orderItems?: OrderItemListRelationFilter
     reviews?: ReviewListRelationFilter
     images?: ProductImageListRelationFilter
+    variants?: VariantListRelationFilter
+    variantSet?: XOR<VariantSetNullableScalarRelationFilter, VariantSetWhereInput> | null
   }, "id">
 
   export type ProductOrderByWithAggregationInput = {
@@ -20559,6 +23332,7 @@ export namespace Prisma {
     salePercent?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    variantSetId?: SortOrderInput | SortOrder
     _count?: ProductCountOrderByAggregateInput
     _avg?: ProductAvgOrderByAggregateInput
     _max?: ProductMaxOrderByAggregateInput
@@ -20584,6 +23358,157 @@ export namespace Prisma {
     salePercent?: FloatWithAggregatesFilter<"Product"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Product"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Product"> | Date | string
+    variantSetId?: UuidNullableWithAggregatesFilter<"Product"> | string | null
+  }
+
+  export type VariantWhereInput = {
+    AND?: VariantWhereInput | VariantWhereInput[]
+    OR?: VariantWhereInput[]
+    NOT?: VariantWhereInput | VariantWhereInput[]
+    id?: UuidFilter<"Variant"> | string
+    productId?: UuidFilter<"Variant"> | string
+    name?: StringFilter<"Variant"> | string
+    position?: IntFilter<"Variant"> | number
+    stock?: IntFilter<"Variant"> | number
+    price?: FloatNullableFilter<"Variant"> | number | null
+    createdAt?: DateTimeFilter<"Variant"> | Date | string
+    updatedAt?: DateTimeFilter<"Variant"> | Date | string
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    cartItems?: CartItemListRelationFilter
+    orderItems?: OrderItemListRelationFilter
+  }
+
+  export type VariantOrderByWithRelationInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    name?: SortOrder
+    position?: SortOrder
+    stock?: SortOrder
+    price?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    product?: ProductOrderByWithRelationInput
+    cartItems?: CartItemOrderByRelationAggregateInput
+    orderItems?: OrderItemOrderByRelationAggregateInput
+  }
+
+  export type VariantWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    productId_name?: VariantProductIdNameCompoundUniqueInput
+    AND?: VariantWhereInput | VariantWhereInput[]
+    OR?: VariantWhereInput[]
+    NOT?: VariantWhereInput | VariantWhereInput[]
+    productId?: UuidFilter<"Variant"> | string
+    name?: StringFilter<"Variant"> | string
+    position?: IntFilter<"Variant"> | number
+    stock?: IntFilter<"Variant"> | number
+    price?: FloatNullableFilter<"Variant"> | number | null
+    createdAt?: DateTimeFilter<"Variant"> | Date | string
+    updatedAt?: DateTimeFilter<"Variant"> | Date | string
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    cartItems?: CartItemListRelationFilter
+    orderItems?: OrderItemListRelationFilter
+  }, "id" | "productId_name">
+
+  export type VariantOrderByWithAggregationInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    name?: SortOrder
+    position?: SortOrder
+    stock?: SortOrder
+    price?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: VariantCountOrderByAggregateInput
+    _avg?: VariantAvgOrderByAggregateInput
+    _max?: VariantMaxOrderByAggregateInput
+    _min?: VariantMinOrderByAggregateInput
+    _sum?: VariantSumOrderByAggregateInput
+  }
+
+  export type VariantScalarWhereWithAggregatesInput = {
+    AND?: VariantScalarWhereWithAggregatesInput | VariantScalarWhereWithAggregatesInput[]
+    OR?: VariantScalarWhereWithAggregatesInput[]
+    NOT?: VariantScalarWhereWithAggregatesInput | VariantScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"Variant"> | string
+    productId?: UuidWithAggregatesFilter<"Variant"> | string
+    name?: StringWithAggregatesFilter<"Variant"> | string
+    position?: IntWithAggregatesFilter<"Variant"> | number
+    stock?: IntWithAggregatesFilter<"Variant"> | number
+    price?: FloatNullableWithAggregatesFilter<"Variant"> | number | null
+    createdAt?: DateTimeWithAggregatesFilter<"Variant"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Variant"> | Date | string
+  }
+
+  export type VariantSetWhereInput = {
+    AND?: VariantSetWhereInput | VariantSetWhereInput[]
+    OR?: VariantSetWhereInput[]
+    NOT?: VariantSetWhereInput | VariantSetWhereInput[]
+    id?: UuidFilter<"VariantSet"> | string
+    storefront?: EnumStorefrontFilter<"VariantSet"> | $Enums.Storefront
+    name?: StringFilter<"VariantSet"> | string
+    label?: StringFilter<"VariantSet"> | string
+    options?: StringNullableListFilter<"VariantSet">
+    sizingType?: EnumSizingTypeNullableFilter<"VariantSet"> | $Enums.SizingType | null
+    createdAt?: DateTimeFilter<"VariantSet"> | Date | string
+    updatedAt?: DateTimeFilter<"VariantSet"> | Date | string
+    products?: ProductListRelationFilter
+  }
+
+  export type VariantSetOrderByWithRelationInput = {
+    id?: SortOrder
+    storefront?: SortOrder
+    name?: SortOrder
+    label?: SortOrder
+    options?: SortOrder
+    sizingType?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    products?: ProductOrderByRelationAggregateInput
+  }
+
+  export type VariantSetWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    storefront_name?: VariantSetStorefrontNameCompoundUniqueInput
+    AND?: VariantSetWhereInput | VariantSetWhereInput[]
+    OR?: VariantSetWhereInput[]
+    NOT?: VariantSetWhereInput | VariantSetWhereInput[]
+    storefront?: EnumStorefrontFilter<"VariantSet"> | $Enums.Storefront
+    name?: StringFilter<"VariantSet"> | string
+    label?: StringFilter<"VariantSet"> | string
+    options?: StringNullableListFilter<"VariantSet">
+    sizingType?: EnumSizingTypeNullableFilter<"VariantSet"> | $Enums.SizingType | null
+    createdAt?: DateTimeFilter<"VariantSet"> | Date | string
+    updatedAt?: DateTimeFilter<"VariantSet"> | Date | string
+    products?: ProductListRelationFilter
+  }, "id" | "storefront_name">
+
+  export type VariantSetOrderByWithAggregationInput = {
+    id?: SortOrder
+    storefront?: SortOrder
+    name?: SortOrder
+    label?: SortOrder
+    options?: SortOrder
+    sizingType?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: VariantSetCountOrderByAggregateInput
+    _max?: VariantSetMaxOrderByAggregateInput
+    _min?: VariantSetMinOrderByAggregateInput
+  }
+
+  export type VariantSetScalarWhereWithAggregatesInput = {
+    AND?: VariantSetScalarWhereWithAggregatesInput | VariantSetScalarWhereWithAggregatesInput[]
+    OR?: VariantSetScalarWhereWithAggregatesInput[]
+    NOT?: VariantSetScalarWhereWithAggregatesInput | VariantSetScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"VariantSet"> | string
+    storefront?: EnumStorefrontWithAggregatesFilter<"VariantSet"> | $Enums.Storefront
+    name?: StringWithAggregatesFilter<"VariantSet"> | string
+    label?: StringWithAggregatesFilter<"VariantSet"> | string
+    options?: StringNullableListFilter<"VariantSet">
+    sizingType?: EnumSizingTypeNullableWithAggregatesFilter<"VariantSet"> | $Enums.SizingType | null
+    createdAt?: DateTimeWithAggregatesFilter<"VariantSet"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"VariantSet"> | Date | string
   }
 
   export type ProductImageWhereInput = {
@@ -20816,10 +23741,12 @@ export namespace Prisma {
     priceAtTimeOfAddition?: FloatNullableFilter<"CartItem"> | number | null
     cartId?: UuidFilter<"CartItem"> | string
     productId?: UuidFilter<"CartItem"> | string
+    variantId?: UuidNullableFilter<"CartItem"> | string | null
     createdAt?: DateTimeFilter<"CartItem"> | Date | string
     updatedAt?: DateTimeFilter<"CartItem"> | Date | string
     cart?: XOR<CartScalarRelationFilter, CartWhereInput>
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    variant?: XOR<VariantNullableScalarRelationFilter, VariantWhereInput> | null
   }
 
   export type CartItemOrderByWithRelationInput = {
@@ -20829,10 +23756,12 @@ export namespace Prisma {
     priceAtTimeOfAddition?: SortOrderInput | SortOrder
     cartId?: SortOrder
     productId?: SortOrder
+    variantId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     cart?: CartOrderByWithRelationInput
     product?: ProductOrderByWithRelationInput
+    variant?: VariantOrderByWithRelationInput
   }
 
   export type CartItemWhereUniqueInput = Prisma.AtLeast<{
@@ -20845,10 +23774,12 @@ export namespace Prisma {
     priceAtTimeOfAddition?: FloatNullableFilter<"CartItem"> | number | null
     cartId?: UuidFilter<"CartItem"> | string
     productId?: UuidFilter<"CartItem"> | string
+    variantId?: UuidNullableFilter<"CartItem"> | string | null
     createdAt?: DateTimeFilter<"CartItem"> | Date | string
     updatedAt?: DateTimeFilter<"CartItem"> | Date | string
     cart?: XOR<CartScalarRelationFilter, CartWhereInput>
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    variant?: XOR<VariantNullableScalarRelationFilter, VariantWhereInput> | null
   }, "id">
 
   export type CartItemOrderByWithAggregationInput = {
@@ -20858,6 +23789,7 @@ export namespace Prisma {
     priceAtTimeOfAddition?: SortOrderInput | SortOrder
     cartId?: SortOrder
     productId?: SortOrder
+    variantId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: CartItemCountOrderByAggregateInput
@@ -20877,6 +23809,7 @@ export namespace Prisma {
     priceAtTimeOfAddition?: FloatNullableWithAggregatesFilter<"CartItem"> | number | null
     cartId?: UuidWithAggregatesFilter<"CartItem"> | string
     productId?: UuidWithAggregatesFilter<"CartItem"> | string
+    variantId?: UuidNullableWithAggregatesFilter<"CartItem"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"CartItem"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"CartItem"> | Date | string
   }
@@ -21002,10 +23935,12 @@ export namespace Prisma {
     orderId?: UuidFilter<"OrderItem"> | string
     productId?: UuidFilter<"OrderItem"> | string
     priceAtTimeOfOrder?: FloatNullableFilter<"OrderItem"> | number | null
+    variantId?: UuidNullableFilter<"OrderItem"> | string | null
     createdAt?: DateTimeFilter<"OrderItem"> | Date | string
     updatedAt?: DateTimeFilter<"OrderItem"> | Date | string
     order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    variant?: XOR<VariantNullableScalarRelationFilter, VariantWhereInput> | null
   }
 
   export type OrderItemOrderByWithRelationInput = {
@@ -21015,10 +23950,12 @@ export namespace Prisma {
     orderId?: SortOrder
     productId?: SortOrder
     priceAtTimeOfOrder?: SortOrderInput | SortOrder
+    variantId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     order?: OrderOrderByWithRelationInput
     product?: ProductOrderByWithRelationInput
+    variant?: VariantOrderByWithRelationInput
   }
 
   export type OrderItemWhereUniqueInput = Prisma.AtLeast<{
@@ -21031,10 +23968,12 @@ export namespace Prisma {
     orderId?: UuidFilter<"OrderItem"> | string
     productId?: UuidFilter<"OrderItem"> | string
     priceAtTimeOfOrder?: FloatNullableFilter<"OrderItem"> | number | null
+    variantId?: UuidNullableFilter<"OrderItem"> | string | null
     createdAt?: DateTimeFilter<"OrderItem"> | Date | string
     updatedAt?: DateTimeFilter<"OrderItem"> | Date | string
     order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    variant?: XOR<VariantNullableScalarRelationFilter, VariantWhereInput> | null
   }, "id">
 
   export type OrderItemOrderByWithAggregationInput = {
@@ -21044,6 +23983,7 @@ export namespace Prisma {
     orderId?: SortOrder
     productId?: SortOrder
     priceAtTimeOfOrder?: SortOrderInput | SortOrder
+    variantId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: OrderItemCountOrderByAggregateInput
@@ -21063,6 +24003,7 @@ export namespace Prisma {
     orderId?: UuidWithAggregatesFilter<"OrderItem"> | string
     productId?: UuidWithAggregatesFilter<"OrderItem"> | string
     priceAtTimeOfOrder?: FloatNullableWithAggregatesFilter<"OrderItem"> | number | null
+    variantId?: UuidNullableWithAggregatesFilter<"OrderItem"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"OrderItem"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"OrderItem"> | Date | string
   }
@@ -21645,6 +24586,8 @@ export namespace Prisma {
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
     reviews?: ReviewCreateNestedManyWithoutProductInput
     images?: ProductImageCreateNestedManyWithoutProductInput
+    variants?: VariantCreateNestedManyWithoutProductInput
+    variantSet?: VariantSetCreateNestedOneWithoutProductsInput
   }
 
   export type ProductUncheckedCreateInput = {
@@ -21662,11 +24605,13 @@ export namespace Prisma {
     salePercent?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    variantSetId?: string | null
     featuredProduct?: FeaturedProductUncheckedCreateNestedOneWithoutProductInput
     cartItems?: CartItemUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     images?: ProductImageUncheckedCreateNestedManyWithoutProductInput
+    variants?: VariantUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductUpdateInput = {
@@ -21689,6 +24634,8 @@ export namespace Prisma {
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
     reviews?: ReviewUpdateManyWithoutProductNestedInput
     images?: ProductImageUpdateManyWithoutProductNestedInput
+    variants?: VariantUpdateManyWithoutProductNestedInput
+    variantSet?: VariantSetUpdateOneWithoutProductsNestedInput
   }
 
   export type ProductUncheckedUpdateInput = {
@@ -21706,11 +24653,13 @@ export namespace Prisma {
     salePercent?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    variantSetId?: NullableStringFieldUpdateOperationsInput | string | null
     featuredProduct?: FeaturedProductUncheckedUpdateOneWithoutProductNestedInput
     cartItems?: CartItemUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     images?: ProductImageUncheckedUpdateManyWithoutProductNestedInput
+    variants?: VariantUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductCreateManyInput = {
@@ -21728,6 +24677,7 @@ export namespace Prisma {
     salePercent?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    variantSetId?: string | null
   }
 
   export type ProductUpdateManyMutationInput = {
@@ -21758,6 +24708,172 @@ export namespace Prisma {
     categoryId?: StringFieldUpdateOperationsInput | string
     subCategoryId?: NullableStringFieldUpdateOperationsInput | string | null
     salePercent?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    variantSetId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type VariantCreateInput = {
+    id?: string
+    name: string
+    position?: number
+    stock?: number
+    price?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    product: ProductCreateNestedOneWithoutVariantsInput
+    cartItems?: CartItemCreateNestedManyWithoutVariantInput
+    orderItems?: OrderItemCreateNestedManyWithoutVariantInput
+  }
+
+  export type VariantUncheckedCreateInput = {
+    id?: string
+    productId: string
+    name: string
+    position?: number
+    stock?: number
+    price?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    cartItems?: CartItemUncheckedCreateNestedManyWithoutVariantInput
+    orderItems?: OrderItemUncheckedCreateNestedManyWithoutVariantInput
+  }
+
+  export type VariantUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    position?: IntFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    product?: ProductUpdateOneRequiredWithoutVariantsNestedInput
+    cartItems?: CartItemUpdateManyWithoutVariantNestedInput
+    orderItems?: OrderItemUpdateManyWithoutVariantNestedInput
+  }
+
+  export type VariantUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    position?: IntFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cartItems?: CartItemUncheckedUpdateManyWithoutVariantNestedInput
+    orderItems?: OrderItemUncheckedUpdateManyWithoutVariantNestedInput
+  }
+
+  export type VariantCreateManyInput = {
+    id?: string
+    productId: string
+    name: string
+    position?: number
+    stock?: number
+    price?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type VariantUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    position?: IntFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VariantUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    position?: IntFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VariantSetCreateInput = {
+    id?: string
+    storefront: $Enums.Storefront
+    name: string
+    label?: string
+    options?: VariantSetCreateoptionsInput | string[]
+    sizingType?: $Enums.SizingType | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    products?: ProductCreateNestedManyWithoutVariantSetInput
+  }
+
+  export type VariantSetUncheckedCreateInput = {
+    id?: string
+    storefront: $Enums.Storefront
+    name: string
+    label?: string
+    options?: VariantSetCreateoptionsInput | string[]
+    sizingType?: $Enums.SizingType | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    products?: ProductUncheckedCreateNestedManyWithoutVariantSetInput
+  }
+
+  export type VariantSetUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storefront?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
+    name?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    options?: VariantSetUpdateoptionsInput | string[]
+    sizingType?: NullableEnumSizingTypeFieldUpdateOperationsInput | $Enums.SizingType | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    products?: ProductUpdateManyWithoutVariantSetNestedInput
+  }
+
+  export type VariantSetUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storefront?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
+    name?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    options?: VariantSetUpdateoptionsInput | string[]
+    sizingType?: NullableEnumSizingTypeFieldUpdateOperationsInput | $Enums.SizingType | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    products?: ProductUncheckedUpdateManyWithoutVariantSetNestedInput
+  }
+
+  export type VariantSetCreateManyInput = {
+    id?: string
+    storefront: $Enums.Storefront
+    name: string
+    label?: string
+    options?: VariantSetCreateoptionsInput | string[]
+    sizingType?: $Enums.SizingType | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type VariantSetUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storefront?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
+    name?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    options?: VariantSetUpdateoptionsInput | string[]
+    sizingType?: NullableEnumSizingTypeFieldUpdateOperationsInput | $Enums.SizingType | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VariantSetUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storefront?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
+    name?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    options?: VariantSetUpdateoptionsInput | string[]
+    sizingType?: NullableEnumSizingTypeFieldUpdateOperationsInput | $Enums.SizingType | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21988,6 +25104,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     cart: CartCreateNestedOneWithoutCartItemsInput
     product: ProductCreateNestedOneWithoutCartItemsInput
+    variant?: VariantCreateNestedOneWithoutCartItemsInput
   }
 
   export type CartItemUncheckedCreateInput = {
@@ -21997,6 +25114,7 @@ export namespace Prisma {
     priceAtTimeOfAddition?: number | null
     cartId: string
     productId: string
+    variantId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -22010,6 +25128,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     cart?: CartUpdateOneRequiredWithoutCartItemsNestedInput
     product?: ProductUpdateOneRequiredWithoutCartItemsNestedInput
+    variant?: VariantUpdateOneWithoutCartItemsNestedInput
   }
 
   export type CartItemUncheckedUpdateInput = {
@@ -22019,6 +25138,7 @@ export namespace Prisma {
     priceAtTimeOfAddition?: NullableFloatFieldUpdateOperationsInput | number | null
     cartId?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
+    variantId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -22030,6 +25150,7 @@ export namespace Prisma {
     priceAtTimeOfAddition?: number | null
     cartId: string
     productId: string
+    variantId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -22050,6 +25171,7 @@ export namespace Prisma {
     priceAtTimeOfAddition?: NullableFloatFieldUpdateOperationsInput | number | null
     cartId?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
+    variantId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -22193,6 +25315,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     order: OrderCreateNestedOneWithoutOrderItemsInput
     product: ProductCreateNestedOneWithoutOrderItemsInput
+    variant?: VariantCreateNestedOneWithoutOrderItemsInput
   }
 
   export type OrderItemUncheckedCreateInput = {
@@ -22202,6 +25325,7 @@ export namespace Prisma {
     orderId: string
     productId: string
     priceAtTimeOfOrder?: number | null
+    variantId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -22215,6 +25339,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     order?: OrderUpdateOneRequiredWithoutOrderItemsNestedInput
     product?: ProductUpdateOneRequiredWithoutOrderItemsNestedInput
+    variant?: VariantUpdateOneWithoutOrderItemsNestedInput
   }
 
   export type OrderItemUncheckedUpdateInput = {
@@ -22224,6 +25349,7 @@ export namespace Prisma {
     orderId?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
     priceAtTimeOfOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    variantId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -22235,6 +25361,7 @@ export namespace Prisma {
     orderId: string
     productId: string
     priceAtTimeOfOrder?: number | null
+    variantId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -22255,6 +25382,7 @@ export namespace Prisma {
     orderId?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
     priceAtTimeOfOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    variantId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -23019,6 +26147,17 @@ export namespace Prisma {
     none?: ProductImageWhereInput
   }
 
+  export type VariantListRelationFilter = {
+    every?: VariantWhereInput
+    some?: VariantWhereInput
+    none?: VariantWhereInput
+  }
+
+  export type VariantSetNullableScalarRelationFilter = {
+    is?: VariantSetWhereInput | null
+    isNot?: VariantSetWhereInput | null
+  }
+
   export type CartItemOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -23028,6 +26167,10 @@ export namespace Prisma {
   }
 
   export type ProductImageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type VariantOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -23046,6 +26189,7 @@ export namespace Prisma {
     salePercent?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    variantSetId?: SortOrder
   }
 
   export type ProductAvgOrderByAggregateInput = {
@@ -23069,6 +26213,7 @@ export namespace Prisma {
     salePercent?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    variantSetId?: SortOrder
   }
 
   export type ProductMinOrderByAggregateInput = {
@@ -23086,6 +26231,7 @@ export namespace Prisma {
     salePercent?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    variantSetId?: SortOrder
   }
 
   export type ProductSumOrderByAggregateInput = {
@@ -23133,6 +26279,161 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type VariantProductIdNameCompoundUniqueInput = {
+    productId: string
+    name: string
+  }
+
+  export type VariantCountOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    name?: SortOrder
+    position?: SortOrder
+    stock?: SortOrder
+    price?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VariantAvgOrderByAggregateInput = {
+    position?: SortOrder
+    stock?: SortOrder
+    price?: SortOrder
+  }
+
+  export type VariantMaxOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    name?: SortOrder
+    position?: SortOrder
+    stock?: SortOrder
+    price?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VariantMinOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    name?: SortOrder
+    position?: SortOrder
+    stock?: SortOrder
+    price?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VariantSumOrderByAggregateInput = {
+    position?: SortOrder
+    stock?: SortOrder
+    price?: SortOrder
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type EnumStorefrontFilter<$PrismaModel = never> = {
+    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel>
+    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    not?: NestedEnumStorefrontFilter<$PrismaModel> | $Enums.Storefront
+  }
+
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type EnumSizingTypeNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.SizingType | EnumSizingTypeFieldRefInput<$PrismaModel> | null
+    in?: $Enums.SizingType[] | ListEnumSizingTypeFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.SizingType[] | ListEnumSizingTypeFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumSizingTypeNullableFilter<$PrismaModel> | $Enums.SizingType | null
+  }
+
+  export type VariantSetStorefrontNameCompoundUniqueInput = {
+    storefront: $Enums.Storefront
+    name: string
+  }
+
+  export type VariantSetCountOrderByAggregateInput = {
+    id?: SortOrder
+    storefront?: SortOrder
+    name?: SortOrder
+    label?: SortOrder
+    options?: SortOrder
+    sizingType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VariantSetMaxOrderByAggregateInput = {
+    id?: SortOrder
+    storefront?: SortOrder
+    name?: SortOrder
+    label?: SortOrder
+    sizingType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VariantSetMinOrderByAggregateInput = {
+    id?: SortOrder
+    storefront?: SortOrder
+    name?: SortOrder
+    label?: SortOrder
+    sizingType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumStorefrontWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel>
+    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    not?: NestedEnumStorefrontWithAggregatesFilter<$PrismaModel> | $Enums.Storefront
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStorefrontFilter<$PrismaModel>
+    _max?: NestedEnumStorefrontFilter<$PrismaModel>
+  }
+
+  export type EnumSizingTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SizingType | EnumSizingTypeFieldRefInput<$PrismaModel> | null
+    in?: $Enums.SizingType[] | ListEnumSizingTypeFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.SizingType[] | ListEnumSizingTypeFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumSizingTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.SizingType | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumSizingTypeNullableFilter<$PrismaModel>
+    _max?: NestedEnumSizingTypeNullableFilter<$PrismaModel>
   }
 
   export type ProductImageCountOrderByAggregateInput = {
@@ -23243,20 +26544,14 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
-  export type FloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
   export type CartScalarRelationFilter = {
     is?: CartWhereInput
     isNot?: CartWhereInput
+  }
+
+  export type VariantNullableScalarRelationFilter = {
+    is?: VariantWhereInput | null
+    isNot?: VariantWhereInput | null
   }
 
   export type CartItemCountOrderByAggregateInput = {
@@ -23266,6 +26561,7 @@ export namespace Prisma {
     priceAtTimeOfAddition?: SortOrder
     cartId?: SortOrder
     productId?: SortOrder
+    variantId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -23282,6 +26578,7 @@ export namespace Prisma {
     priceAtTimeOfAddition?: SortOrder
     cartId?: SortOrder
     productId?: SortOrder
+    variantId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -23293,6 +26590,7 @@ export namespace Prisma {
     priceAtTimeOfAddition?: SortOrder
     cartId?: SortOrder
     productId?: SortOrder
+    variantId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -23300,22 +26598,6 @@ export namespace Prisma {
   export type CartItemSumOrderByAggregateInput = {
     quantity?: SortOrder
     priceAtTimeOfAddition?: SortOrder
-  }
-
-  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedFloatNullableFilter<$PrismaModel>
-    _min?: NestedFloatNullableFilter<$PrismaModel>
-    _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
   export type EnumOrderStatusFilter<$PrismaModel = never> = {
@@ -23401,6 +26683,7 @@ export namespace Prisma {
     orderId?: SortOrder
     productId?: SortOrder
     priceAtTimeOfOrder?: SortOrder
+    variantId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -23417,6 +26700,7 @@ export namespace Prisma {
     orderId?: SortOrder
     productId?: SortOrder
     priceAtTimeOfOrder?: SortOrder
+    variantId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -23428,6 +26712,7 @@ export namespace Prisma {
     orderId?: SortOrder
     productId?: SortOrder
     priceAtTimeOfOrder?: SortOrder
+    variantId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -23435,13 +26720,6 @@ export namespace Prisma {
   export type OrderItemSumOrderByAggregateInput = {
     quantity?: SortOrder
     priceAtTimeOfOrder?: SortOrder
-  }
-
-  export type EnumStorefrontFilter<$PrismaModel = never> = {
-    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel>
-    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
-    not?: NestedEnumStorefrontFilter<$PrismaModel> | $Enums.Storefront
   }
 
   export type StorewideSaleCountOrderByAggregateInput = {
@@ -23477,16 +26755,6 @@ export namespace Prisma {
 
   export type StorewideSaleSumOrderByAggregateInput = {
     discountPercent?: SortOrder
-  }
-
-  export type EnumStorefrontWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel>
-    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
-    not?: NestedEnumStorefrontWithAggregatesFilter<$PrismaModel> | $Enums.Storefront
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumStorefrontFilter<$PrismaModel>
-    _max?: NestedEnumStorefrontFilter<$PrismaModel>
   }
 
   export type EnumDiscountTypeFilter<$PrismaModel = never> = {
@@ -24112,6 +27380,19 @@ export namespace Prisma {
     connect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
   }
 
+  export type VariantCreateNestedManyWithoutProductInput = {
+    create?: XOR<VariantCreateWithoutProductInput, VariantUncheckedCreateWithoutProductInput> | VariantCreateWithoutProductInput[] | VariantUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: VariantCreateOrConnectWithoutProductInput | VariantCreateOrConnectWithoutProductInput[]
+    createMany?: VariantCreateManyProductInputEnvelope
+    connect?: VariantWhereUniqueInput | VariantWhereUniqueInput[]
+  }
+
+  export type VariantSetCreateNestedOneWithoutProductsInput = {
+    create?: XOR<VariantSetCreateWithoutProductsInput, VariantSetUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: VariantSetCreateOrConnectWithoutProductsInput
+    connect?: VariantSetWhereUniqueInput
+  }
+
   export type FeaturedProductUncheckedCreateNestedOneWithoutProductInput = {
     create?: XOR<FeaturedProductCreateWithoutProductInput, FeaturedProductUncheckedCreateWithoutProductInput>
     connectOrCreate?: FeaturedProductCreateOrConnectWithoutProductInput
@@ -24144,6 +27425,13 @@ export namespace Prisma {
     connectOrCreate?: ProductImageCreateOrConnectWithoutProductInput | ProductImageCreateOrConnectWithoutProductInput[]
     createMany?: ProductImageCreateManyProductInputEnvelope
     connect?: ProductImageWhereUniqueInput | ProductImageWhereUniqueInput[]
+  }
+
+  export type VariantUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<VariantCreateWithoutProductInput, VariantUncheckedCreateWithoutProductInput> | VariantCreateWithoutProductInput[] | VariantUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: VariantCreateOrConnectWithoutProductInput | VariantCreateOrConnectWithoutProductInput[]
+    createMany?: VariantCreateManyProductInputEnvelope
+    connect?: VariantWhereUniqueInput | VariantWhereUniqueInput[]
   }
 
   export type FloatFieldUpdateOperationsInput = {
@@ -24242,6 +27530,30 @@ export namespace Prisma {
     deleteMany?: ProductImageScalarWhereInput | ProductImageScalarWhereInput[]
   }
 
+  export type VariantUpdateManyWithoutProductNestedInput = {
+    create?: XOR<VariantCreateWithoutProductInput, VariantUncheckedCreateWithoutProductInput> | VariantCreateWithoutProductInput[] | VariantUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: VariantCreateOrConnectWithoutProductInput | VariantCreateOrConnectWithoutProductInput[]
+    upsert?: VariantUpsertWithWhereUniqueWithoutProductInput | VariantUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: VariantCreateManyProductInputEnvelope
+    set?: VariantWhereUniqueInput | VariantWhereUniqueInput[]
+    disconnect?: VariantWhereUniqueInput | VariantWhereUniqueInput[]
+    delete?: VariantWhereUniqueInput | VariantWhereUniqueInput[]
+    connect?: VariantWhereUniqueInput | VariantWhereUniqueInput[]
+    update?: VariantUpdateWithWhereUniqueWithoutProductInput | VariantUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: VariantUpdateManyWithWhereWithoutProductInput | VariantUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: VariantScalarWhereInput | VariantScalarWhereInput[]
+  }
+
+  export type VariantSetUpdateOneWithoutProductsNestedInput = {
+    create?: XOR<VariantSetCreateWithoutProductsInput, VariantSetUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: VariantSetCreateOrConnectWithoutProductsInput
+    upsert?: VariantSetUpsertWithoutProductsInput
+    disconnect?: VariantSetWhereInput | boolean
+    delete?: VariantSetWhereInput | boolean
+    connect?: VariantSetWhereUniqueInput
+    update?: XOR<XOR<VariantSetUpdateToOneWithWhereWithoutProductsInput, VariantSetUpdateWithoutProductsInput>, VariantSetUncheckedUpdateWithoutProductsInput>
+  }
+
   export type FeaturedProductUncheckedUpdateOneWithoutProductNestedInput = {
     create?: XOR<FeaturedProductCreateWithoutProductInput, FeaturedProductUncheckedCreateWithoutProductInput>
     connectOrCreate?: FeaturedProductCreateOrConnectWithoutProductInput
@@ -24306,6 +27618,185 @@ export namespace Prisma {
     update?: ProductImageUpdateWithWhereUniqueWithoutProductInput | ProductImageUpdateWithWhereUniqueWithoutProductInput[]
     updateMany?: ProductImageUpdateManyWithWhereWithoutProductInput | ProductImageUpdateManyWithWhereWithoutProductInput[]
     deleteMany?: ProductImageScalarWhereInput | ProductImageScalarWhereInput[]
+  }
+
+  export type VariantUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<VariantCreateWithoutProductInput, VariantUncheckedCreateWithoutProductInput> | VariantCreateWithoutProductInput[] | VariantUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: VariantCreateOrConnectWithoutProductInput | VariantCreateOrConnectWithoutProductInput[]
+    upsert?: VariantUpsertWithWhereUniqueWithoutProductInput | VariantUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: VariantCreateManyProductInputEnvelope
+    set?: VariantWhereUniqueInput | VariantWhereUniqueInput[]
+    disconnect?: VariantWhereUniqueInput | VariantWhereUniqueInput[]
+    delete?: VariantWhereUniqueInput | VariantWhereUniqueInput[]
+    connect?: VariantWhereUniqueInput | VariantWhereUniqueInput[]
+    update?: VariantUpdateWithWhereUniqueWithoutProductInput | VariantUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: VariantUpdateManyWithWhereWithoutProductInput | VariantUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: VariantScalarWhereInput | VariantScalarWhereInput[]
+  }
+
+  export type ProductCreateNestedOneWithoutVariantsInput = {
+    create?: XOR<ProductCreateWithoutVariantsInput, ProductUncheckedCreateWithoutVariantsInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutVariantsInput
+    connect?: ProductWhereUniqueInput
+  }
+
+  export type CartItemCreateNestedManyWithoutVariantInput = {
+    create?: XOR<CartItemCreateWithoutVariantInput, CartItemUncheckedCreateWithoutVariantInput> | CartItemCreateWithoutVariantInput[] | CartItemUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: CartItemCreateOrConnectWithoutVariantInput | CartItemCreateOrConnectWithoutVariantInput[]
+    createMany?: CartItemCreateManyVariantInputEnvelope
+    connect?: CartItemWhereUniqueInput | CartItemWhereUniqueInput[]
+  }
+
+  export type OrderItemCreateNestedManyWithoutVariantInput = {
+    create?: XOR<OrderItemCreateWithoutVariantInput, OrderItemUncheckedCreateWithoutVariantInput> | OrderItemCreateWithoutVariantInput[] | OrderItemUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: OrderItemCreateOrConnectWithoutVariantInput | OrderItemCreateOrConnectWithoutVariantInput[]
+    createMany?: OrderItemCreateManyVariantInputEnvelope
+    connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+  }
+
+  export type CartItemUncheckedCreateNestedManyWithoutVariantInput = {
+    create?: XOR<CartItemCreateWithoutVariantInput, CartItemUncheckedCreateWithoutVariantInput> | CartItemCreateWithoutVariantInput[] | CartItemUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: CartItemCreateOrConnectWithoutVariantInput | CartItemCreateOrConnectWithoutVariantInput[]
+    createMany?: CartItemCreateManyVariantInputEnvelope
+    connect?: CartItemWhereUniqueInput | CartItemWhereUniqueInput[]
+  }
+
+  export type OrderItemUncheckedCreateNestedManyWithoutVariantInput = {
+    create?: XOR<OrderItemCreateWithoutVariantInput, OrderItemUncheckedCreateWithoutVariantInput> | OrderItemCreateWithoutVariantInput[] | OrderItemUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: OrderItemCreateOrConnectWithoutVariantInput | OrderItemCreateOrConnectWithoutVariantInput[]
+    createMany?: OrderItemCreateManyVariantInputEnvelope
+    connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+  }
+
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type ProductUpdateOneRequiredWithoutVariantsNestedInput = {
+    create?: XOR<ProductCreateWithoutVariantsInput, ProductUncheckedCreateWithoutVariantsInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutVariantsInput
+    upsert?: ProductUpsertWithoutVariantsInput
+    connect?: ProductWhereUniqueInput
+    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutVariantsInput, ProductUpdateWithoutVariantsInput>, ProductUncheckedUpdateWithoutVariantsInput>
+  }
+
+  export type CartItemUpdateManyWithoutVariantNestedInput = {
+    create?: XOR<CartItemCreateWithoutVariantInput, CartItemUncheckedCreateWithoutVariantInput> | CartItemCreateWithoutVariantInput[] | CartItemUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: CartItemCreateOrConnectWithoutVariantInput | CartItemCreateOrConnectWithoutVariantInput[]
+    upsert?: CartItemUpsertWithWhereUniqueWithoutVariantInput | CartItemUpsertWithWhereUniqueWithoutVariantInput[]
+    createMany?: CartItemCreateManyVariantInputEnvelope
+    set?: CartItemWhereUniqueInput | CartItemWhereUniqueInput[]
+    disconnect?: CartItemWhereUniqueInput | CartItemWhereUniqueInput[]
+    delete?: CartItemWhereUniqueInput | CartItemWhereUniqueInput[]
+    connect?: CartItemWhereUniqueInput | CartItemWhereUniqueInput[]
+    update?: CartItemUpdateWithWhereUniqueWithoutVariantInput | CartItemUpdateWithWhereUniqueWithoutVariantInput[]
+    updateMany?: CartItemUpdateManyWithWhereWithoutVariantInput | CartItemUpdateManyWithWhereWithoutVariantInput[]
+    deleteMany?: CartItemScalarWhereInput | CartItemScalarWhereInput[]
+  }
+
+  export type OrderItemUpdateManyWithoutVariantNestedInput = {
+    create?: XOR<OrderItemCreateWithoutVariantInput, OrderItemUncheckedCreateWithoutVariantInput> | OrderItemCreateWithoutVariantInput[] | OrderItemUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: OrderItemCreateOrConnectWithoutVariantInput | OrderItemCreateOrConnectWithoutVariantInput[]
+    upsert?: OrderItemUpsertWithWhereUniqueWithoutVariantInput | OrderItemUpsertWithWhereUniqueWithoutVariantInput[]
+    createMany?: OrderItemCreateManyVariantInputEnvelope
+    set?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+    disconnect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+    delete?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+    connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+    update?: OrderItemUpdateWithWhereUniqueWithoutVariantInput | OrderItemUpdateWithWhereUniqueWithoutVariantInput[]
+    updateMany?: OrderItemUpdateManyWithWhereWithoutVariantInput | OrderItemUpdateManyWithWhereWithoutVariantInput[]
+    deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
+  }
+
+  export type CartItemUncheckedUpdateManyWithoutVariantNestedInput = {
+    create?: XOR<CartItemCreateWithoutVariantInput, CartItemUncheckedCreateWithoutVariantInput> | CartItemCreateWithoutVariantInput[] | CartItemUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: CartItemCreateOrConnectWithoutVariantInput | CartItemCreateOrConnectWithoutVariantInput[]
+    upsert?: CartItemUpsertWithWhereUniqueWithoutVariantInput | CartItemUpsertWithWhereUniqueWithoutVariantInput[]
+    createMany?: CartItemCreateManyVariantInputEnvelope
+    set?: CartItemWhereUniqueInput | CartItemWhereUniqueInput[]
+    disconnect?: CartItemWhereUniqueInput | CartItemWhereUniqueInput[]
+    delete?: CartItemWhereUniqueInput | CartItemWhereUniqueInput[]
+    connect?: CartItemWhereUniqueInput | CartItemWhereUniqueInput[]
+    update?: CartItemUpdateWithWhereUniqueWithoutVariantInput | CartItemUpdateWithWhereUniqueWithoutVariantInput[]
+    updateMany?: CartItemUpdateManyWithWhereWithoutVariantInput | CartItemUpdateManyWithWhereWithoutVariantInput[]
+    deleteMany?: CartItemScalarWhereInput | CartItemScalarWhereInput[]
+  }
+
+  export type OrderItemUncheckedUpdateManyWithoutVariantNestedInput = {
+    create?: XOR<OrderItemCreateWithoutVariantInput, OrderItemUncheckedCreateWithoutVariantInput> | OrderItemCreateWithoutVariantInput[] | OrderItemUncheckedCreateWithoutVariantInput[]
+    connectOrCreate?: OrderItemCreateOrConnectWithoutVariantInput | OrderItemCreateOrConnectWithoutVariantInput[]
+    upsert?: OrderItemUpsertWithWhereUniqueWithoutVariantInput | OrderItemUpsertWithWhereUniqueWithoutVariantInput[]
+    createMany?: OrderItemCreateManyVariantInputEnvelope
+    set?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+    disconnect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+    delete?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+    connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+    update?: OrderItemUpdateWithWhereUniqueWithoutVariantInput | OrderItemUpdateWithWhereUniqueWithoutVariantInput[]
+    updateMany?: OrderItemUpdateManyWithWhereWithoutVariantInput | OrderItemUpdateManyWithWhereWithoutVariantInput[]
+    deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
+  }
+
+  export type VariantSetCreateoptionsInput = {
+    set: string[]
+  }
+
+  export type ProductCreateNestedManyWithoutVariantSetInput = {
+    create?: XOR<ProductCreateWithoutVariantSetInput, ProductUncheckedCreateWithoutVariantSetInput> | ProductCreateWithoutVariantSetInput[] | ProductUncheckedCreateWithoutVariantSetInput[]
+    connectOrCreate?: ProductCreateOrConnectWithoutVariantSetInput | ProductCreateOrConnectWithoutVariantSetInput[]
+    createMany?: ProductCreateManyVariantSetInputEnvelope
+    connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+  }
+
+  export type ProductUncheckedCreateNestedManyWithoutVariantSetInput = {
+    create?: XOR<ProductCreateWithoutVariantSetInput, ProductUncheckedCreateWithoutVariantSetInput> | ProductCreateWithoutVariantSetInput[] | ProductUncheckedCreateWithoutVariantSetInput[]
+    connectOrCreate?: ProductCreateOrConnectWithoutVariantSetInput | ProductCreateOrConnectWithoutVariantSetInput[]
+    createMany?: ProductCreateManyVariantSetInputEnvelope
+    connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+  }
+
+  export type EnumStorefrontFieldUpdateOperationsInput = {
+    set?: $Enums.Storefront
+  }
+
+  export type VariantSetUpdateoptionsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type NullableEnumSizingTypeFieldUpdateOperationsInput = {
+    set?: $Enums.SizingType | null
+  }
+
+  export type ProductUpdateManyWithoutVariantSetNestedInput = {
+    create?: XOR<ProductCreateWithoutVariantSetInput, ProductUncheckedCreateWithoutVariantSetInput> | ProductCreateWithoutVariantSetInput[] | ProductUncheckedCreateWithoutVariantSetInput[]
+    connectOrCreate?: ProductCreateOrConnectWithoutVariantSetInput | ProductCreateOrConnectWithoutVariantSetInput[]
+    upsert?: ProductUpsertWithWhereUniqueWithoutVariantSetInput | ProductUpsertWithWhereUniqueWithoutVariantSetInput[]
+    createMany?: ProductCreateManyVariantSetInputEnvelope
+    set?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    disconnect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    delete?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    update?: ProductUpdateWithWhereUniqueWithoutVariantSetInput | ProductUpdateWithWhereUniqueWithoutVariantSetInput[]
+    updateMany?: ProductUpdateManyWithWhereWithoutVariantSetInput | ProductUpdateManyWithWhereWithoutVariantSetInput[]
+    deleteMany?: ProductScalarWhereInput | ProductScalarWhereInput[]
+  }
+
+  export type ProductUncheckedUpdateManyWithoutVariantSetNestedInput = {
+    create?: XOR<ProductCreateWithoutVariantSetInput, ProductUncheckedCreateWithoutVariantSetInput> | ProductCreateWithoutVariantSetInput[] | ProductUncheckedCreateWithoutVariantSetInput[]
+    connectOrCreate?: ProductCreateOrConnectWithoutVariantSetInput | ProductCreateOrConnectWithoutVariantSetInput[]
+    upsert?: ProductUpsertWithWhereUniqueWithoutVariantSetInput | ProductUpsertWithWhereUniqueWithoutVariantSetInput[]
+    createMany?: ProductCreateManyVariantSetInputEnvelope
+    set?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    disconnect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    delete?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    update?: ProductUpdateWithWhereUniqueWithoutVariantSetInput | ProductUpdateWithWhereUniqueWithoutVariantSetInput[]
+    updateMany?: ProductUpdateManyWithWhereWithoutVariantSetInput | ProductUpdateManyWithWhereWithoutVariantSetInput[]
+    deleteMany?: ProductScalarWhereInput | ProductScalarWhereInput[]
   }
 
   export type ProductCreateNestedOneWithoutImagesInput = {
@@ -24420,12 +27911,10 @@ export namespace Prisma {
     connect?: ProductWhereUniqueInput
   }
 
-  export type NullableFloatFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
+  export type VariantCreateNestedOneWithoutCartItemsInput = {
+    create?: XOR<VariantCreateWithoutCartItemsInput, VariantUncheckedCreateWithoutCartItemsInput>
+    connectOrCreate?: VariantCreateOrConnectWithoutCartItemsInput
+    connect?: VariantWhereUniqueInput
   }
 
   export type CartUpdateOneRequiredWithoutCartItemsNestedInput = {
@@ -24442,6 +27931,16 @@ export namespace Prisma {
     upsert?: ProductUpsertWithoutCartItemsInput
     connect?: ProductWhereUniqueInput
     update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutCartItemsInput, ProductUpdateWithoutCartItemsInput>, ProductUncheckedUpdateWithoutCartItemsInput>
+  }
+
+  export type VariantUpdateOneWithoutCartItemsNestedInput = {
+    create?: XOR<VariantCreateWithoutCartItemsInput, VariantUncheckedCreateWithoutCartItemsInput>
+    connectOrCreate?: VariantCreateOrConnectWithoutCartItemsInput
+    upsert?: VariantUpsertWithoutCartItemsInput
+    disconnect?: VariantWhereInput | boolean
+    delete?: VariantWhereInput | boolean
+    connect?: VariantWhereUniqueInput
+    update?: XOR<XOR<VariantUpdateToOneWithWhereWithoutCartItemsInput, VariantUpdateWithoutCartItemsInput>, VariantUncheckedUpdateWithoutCartItemsInput>
   }
 
   export type OrderItemCreateNestedManyWithoutOrderInput = {
@@ -24600,6 +28099,12 @@ export namespace Prisma {
     connect?: ProductWhereUniqueInput
   }
 
+  export type VariantCreateNestedOneWithoutOrderItemsInput = {
+    create?: XOR<VariantCreateWithoutOrderItemsInput, VariantUncheckedCreateWithoutOrderItemsInput>
+    connectOrCreate?: VariantCreateOrConnectWithoutOrderItemsInput
+    connect?: VariantWhereUniqueInput
+  }
+
   export type OrderUpdateOneRequiredWithoutOrderItemsNestedInput = {
     create?: XOR<OrderCreateWithoutOrderItemsInput, OrderUncheckedCreateWithoutOrderItemsInput>
     connectOrCreate?: OrderCreateOrConnectWithoutOrderItemsInput
@@ -24616,8 +28121,14 @@ export namespace Prisma {
     update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutOrderItemsInput, ProductUpdateWithoutOrderItemsInput>, ProductUncheckedUpdateWithoutOrderItemsInput>
   }
 
-  export type EnumStorefrontFieldUpdateOperationsInput = {
-    set?: $Enums.Storefront
+  export type VariantUpdateOneWithoutOrderItemsNestedInput = {
+    create?: XOR<VariantCreateWithoutOrderItemsInput, VariantUncheckedCreateWithoutOrderItemsInput>
+    connectOrCreate?: VariantCreateOrConnectWithoutOrderItemsInput
+    upsert?: VariantUpsertWithoutOrderItemsInput
+    disconnect?: VariantWhereInput | boolean
+    delete?: VariantWhereInput | boolean
+    connect?: VariantWhereUniqueInput
+    update?: XOR<XOR<VariantUpdateToOneWithWhereWithoutOrderItemsInput, VariantUpdateWithoutOrderItemsInput>, VariantUncheckedUpdateWithoutOrderItemsInput>
   }
 
   export type PromoCodeUsageCreateNestedManyWithoutPromoCodeInput = {
@@ -25036,6 +28547,40 @@ export namespace Prisma {
     _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
+  export type NestedEnumStorefrontFilter<$PrismaModel = never> = {
+    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel>
+    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    not?: NestedEnumStorefrontFilter<$PrismaModel> | $Enums.Storefront
+  }
+
+  export type NestedEnumSizingTypeNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.SizingType | EnumSizingTypeFieldRefInput<$PrismaModel> | null
+    in?: $Enums.SizingType[] | ListEnumSizingTypeFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.SizingType[] | ListEnumSizingTypeFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumSizingTypeNullableFilter<$PrismaModel> | $Enums.SizingType | null
+  }
+
+  export type NestedEnumStorefrontWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel>
+    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    not?: NestedEnumStorefrontWithAggregatesFilter<$PrismaModel> | $Enums.Storefront
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStorefrontFilter<$PrismaModel>
+    _max?: NestedEnumStorefrontFilter<$PrismaModel>
+  }
+
+  export type NestedEnumSizingTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SizingType | EnumSizingTypeFieldRefInput<$PrismaModel> | null
+    in?: $Enums.SizingType[] | ListEnumSizingTypeFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.SizingType[] | ListEnumSizingTypeFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumSizingTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.SizingType | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumSizingTypeNullableFilter<$PrismaModel>
+    _max?: NestedEnumSizingTypeNullableFilter<$PrismaModel>
+  }
+
   export type NestedEnumOrderStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel>
     in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
@@ -25051,23 +28596,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumOrderStatusFilter<$PrismaModel>
     _max?: NestedEnumOrderStatusFilter<$PrismaModel>
-  }
-
-  export type NestedEnumStorefrontFilter<$PrismaModel = never> = {
-    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel>
-    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
-    not?: NestedEnumStorefrontFilter<$PrismaModel> | $Enums.Storefront
-  }
-
-  export type NestedEnumStorefrontWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel>
-    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
-    not?: NestedEnumStorefrontWithAggregatesFilter<$PrismaModel> | $Enums.Storefront
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumStorefrontFilter<$PrismaModel>
-    _max?: NestedEnumStorefrontFilter<$PrismaModel>
   }
 
   export type NestedEnumDiscountTypeFilter<$PrismaModel = never> = {
@@ -25171,6 +28699,8 @@ export namespace Prisma {
     cartItems?: CartItemCreateNestedManyWithoutProductInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
     images?: ProductImageCreateNestedManyWithoutProductInput
+    variants?: VariantCreateNestedManyWithoutProductInput
+    variantSet?: VariantSetCreateNestedOneWithoutProductsInput
   }
 
   export type ProductUncheckedCreateWithoutReviewsInput = {
@@ -25188,10 +28718,12 @@ export namespace Prisma {
     salePercent?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    variantSetId?: string | null
     featuredProduct?: FeaturedProductUncheckedCreateNestedOneWithoutProductInput
     cartItems?: CartItemUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     images?: ProductImageUncheckedCreateNestedManyWithoutProductInput
+    variants?: VariantUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutReviewsInput = {
@@ -25327,6 +28859,8 @@ export namespace Prisma {
     cartItems?: CartItemUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
     images?: ProductImageUpdateManyWithoutProductNestedInput
+    variants?: VariantUpdateManyWithoutProductNestedInput
+    variantSet?: VariantSetUpdateOneWithoutProductsNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutReviewsInput = {
@@ -25344,10 +28878,12 @@ export namespace Prisma {
     salePercent?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    variantSetId?: NullableStringFieldUpdateOperationsInput | string | null
     featuredProduct?: FeaturedProductUncheckedUpdateOneWithoutProductNestedInput
     cartItems?: CartItemUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     images?: ProductImageUncheckedUpdateManyWithoutProductNestedInput
+    variants?: VariantUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type OrderUpsertWithoutReviewsInput = {
@@ -25723,6 +29259,8 @@ export namespace Prisma {
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
     reviews?: ReviewCreateNestedManyWithoutProductInput
     images?: ProductImageCreateNestedManyWithoutProductInput
+    variants?: VariantCreateNestedManyWithoutProductInput
+    variantSet?: VariantSetCreateNestedOneWithoutProductsInput
   }
 
   export type ProductUncheckedCreateWithoutCategoryInput = {
@@ -25739,11 +29277,13 @@ export namespace Prisma {
     salePercent?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    variantSetId?: string | null
     featuredProduct?: FeaturedProductUncheckedCreateNestedOneWithoutProductInput
     cartItems?: CartItemUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     images?: ProductImageUncheckedCreateNestedManyWithoutProductInput
+    variants?: VariantUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutCategoryInput = {
@@ -25818,6 +29358,7 @@ export namespace Prisma {
     salePercent?: FloatFilter<"Product"> | number
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
+    variantSetId?: UuidNullableFilter<"Product"> | string | null
   }
 
   export type SubCategoryUpsertWithWhereUniqueWithoutCategoryInput = {
@@ -25888,6 +29429,8 @@ export namespace Prisma {
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
     reviews?: ReviewCreateNestedManyWithoutProductInput
     images?: ProductImageCreateNestedManyWithoutProductInput
+    variants?: VariantCreateNestedManyWithoutProductInput
+    variantSet?: VariantSetCreateNestedOneWithoutProductsInput
   }
 
   export type ProductUncheckedCreateWithoutSubCategoryInput = {
@@ -25904,11 +29447,13 @@ export namespace Prisma {
     salePercent?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    variantSetId?: string | null
     featuredProduct?: FeaturedProductUncheckedCreateNestedOneWithoutProductInput
     cartItems?: CartItemUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     images?: ProductImageUncheckedCreateNestedManyWithoutProductInput
+    variants?: VariantUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutSubCategoryInput = {
@@ -26035,6 +29580,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     cart: CartCreateNestedOneWithoutCartItemsInput
+    variant?: VariantCreateNestedOneWithoutCartItemsInput
   }
 
   export type CartItemUncheckedCreateWithoutProductInput = {
@@ -26043,6 +29589,7 @@ export namespace Prisma {
     size?: string | null
     priceAtTimeOfAddition?: number | null
     cartId: string
+    variantId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -26065,6 +29612,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     order: OrderCreateNestedOneWithoutOrderItemsInput
+    variant?: VariantCreateNestedOneWithoutOrderItemsInput
   }
 
   export type OrderItemUncheckedCreateWithoutProductInput = {
@@ -26073,6 +29621,7 @@ export namespace Prisma {
     size?: string | null
     orderId: string
     priceAtTimeOfOrder?: number | null
+    variantId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -26135,6 +29684,67 @@ export namespace Prisma {
   export type ProductImageCreateManyProductInputEnvelope = {
     data: ProductImageCreateManyProductInput | ProductImageCreateManyProductInput[]
     skipDuplicates?: boolean
+  }
+
+  export type VariantCreateWithoutProductInput = {
+    id?: string
+    name: string
+    position?: number
+    stock?: number
+    price?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    cartItems?: CartItemCreateNestedManyWithoutVariantInput
+    orderItems?: OrderItemCreateNestedManyWithoutVariantInput
+  }
+
+  export type VariantUncheckedCreateWithoutProductInput = {
+    id?: string
+    name: string
+    position?: number
+    stock?: number
+    price?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    cartItems?: CartItemUncheckedCreateNestedManyWithoutVariantInput
+    orderItems?: OrderItemUncheckedCreateNestedManyWithoutVariantInput
+  }
+
+  export type VariantCreateOrConnectWithoutProductInput = {
+    where: VariantWhereUniqueInput
+    create: XOR<VariantCreateWithoutProductInput, VariantUncheckedCreateWithoutProductInput>
+  }
+
+  export type VariantCreateManyProductInputEnvelope = {
+    data: VariantCreateManyProductInput | VariantCreateManyProductInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type VariantSetCreateWithoutProductsInput = {
+    id?: string
+    storefront: $Enums.Storefront
+    name: string
+    label?: string
+    options?: VariantSetCreateoptionsInput | string[]
+    sizingType?: $Enums.SizingType | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type VariantSetUncheckedCreateWithoutProductsInput = {
+    id?: string
+    storefront: $Enums.Storefront
+    name: string
+    label?: string
+    options?: VariantSetCreateoptionsInput | string[]
+    sizingType?: $Enums.SizingType | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type VariantSetCreateOrConnectWithoutProductsInput = {
+    where: VariantSetWhereUniqueInput
+    create: XOR<VariantSetCreateWithoutProductsInput, VariantSetUncheckedCreateWithoutProductsInput>
   }
 
   export type CategoryUpsertWithoutProductsInput = {
@@ -26244,6 +29854,7 @@ export namespace Prisma {
     priceAtTimeOfAddition?: FloatNullableFilter<"CartItem"> | number | null
     cartId?: UuidFilter<"CartItem"> | string
     productId?: UuidFilter<"CartItem"> | string
+    variantId?: UuidNullableFilter<"CartItem"> | string | null
     createdAt?: DateTimeFilter<"CartItem"> | Date | string
     updatedAt?: DateTimeFilter<"CartItem"> | Date | string
   }
@@ -26274,6 +29885,7 @@ export namespace Prisma {
     orderId?: UuidFilter<"OrderItem"> | string
     productId?: UuidFilter<"OrderItem"> | string
     priceAtTimeOfOrder?: FloatNullableFilter<"OrderItem"> | number | null
+    variantId?: UuidNullableFilter<"OrderItem"> | string | null
     createdAt?: DateTimeFilter<"OrderItem"> | Date | string
     updatedAt?: DateTimeFilter<"OrderItem"> | Date | string
   }
@@ -26319,6 +29931,345 @@ export namespace Prisma {
     productId?: UuidFilter<"ProductImage"> | string
   }
 
+  export type VariantUpsertWithWhereUniqueWithoutProductInput = {
+    where: VariantWhereUniqueInput
+    update: XOR<VariantUpdateWithoutProductInput, VariantUncheckedUpdateWithoutProductInput>
+    create: XOR<VariantCreateWithoutProductInput, VariantUncheckedCreateWithoutProductInput>
+  }
+
+  export type VariantUpdateWithWhereUniqueWithoutProductInput = {
+    where: VariantWhereUniqueInput
+    data: XOR<VariantUpdateWithoutProductInput, VariantUncheckedUpdateWithoutProductInput>
+  }
+
+  export type VariantUpdateManyWithWhereWithoutProductInput = {
+    where: VariantScalarWhereInput
+    data: XOR<VariantUpdateManyMutationInput, VariantUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type VariantScalarWhereInput = {
+    AND?: VariantScalarWhereInput | VariantScalarWhereInput[]
+    OR?: VariantScalarWhereInput[]
+    NOT?: VariantScalarWhereInput | VariantScalarWhereInput[]
+    id?: UuidFilter<"Variant"> | string
+    productId?: UuidFilter<"Variant"> | string
+    name?: StringFilter<"Variant"> | string
+    position?: IntFilter<"Variant"> | number
+    stock?: IntFilter<"Variant"> | number
+    price?: FloatNullableFilter<"Variant"> | number | null
+    createdAt?: DateTimeFilter<"Variant"> | Date | string
+    updatedAt?: DateTimeFilter<"Variant"> | Date | string
+  }
+
+  export type VariantSetUpsertWithoutProductsInput = {
+    update: XOR<VariantSetUpdateWithoutProductsInput, VariantSetUncheckedUpdateWithoutProductsInput>
+    create: XOR<VariantSetCreateWithoutProductsInput, VariantSetUncheckedCreateWithoutProductsInput>
+    where?: VariantSetWhereInput
+  }
+
+  export type VariantSetUpdateToOneWithWhereWithoutProductsInput = {
+    where?: VariantSetWhereInput
+    data: XOR<VariantSetUpdateWithoutProductsInput, VariantSetUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type VariantSetUpdateWithoutProductsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storefront?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
+    name?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    options?: VariantSetUpdateoptionsInput | string[]
+    sizingType?: NullableEnumSizingTypeFieldUpdateOperationsInput | $Enums.SizingType | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VariantSetUncheckedUpdateWithoutProductsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storefront?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
+    name?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    options?: VariantSetUpdateoptionsInput | string[]
+    sizingType?: NullableEnumSizingTypeFieldUpdateOperationsInput | $Enums.SizingType | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductCreateWithoutVariantsInput = {
+    id?: string
+    name: string
+    descriptionShort: string
+    descriptionLong: string
+    price: number
+    stock: number
+    isHidden?: boolean
+    sizingType: $Enums.SizingType
+    storefront?: $Enums.Storefront | null
+    salePercent?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    category: CategoryCreateNestedOneWithoutProductsInput
+    subCategory?: SubCategoryCreateNestedOneWithoutProductsInput
+    featuredProduct?: FeaturedProductCreateNestedOneWithoutProductInput
+    cartItems?: CartItemCreateNestedManyWithoutProductInput
+    orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    reviews?: ReviewCreateNestedManyWithoutProductInput
+    images?: ProductImageCreateNestedManyWithoutProductInput
+    variantSet?: VariantSetCreateNestedOneWithoutProductsInput
+  }
+
+  export type ProductUncheckedCreateWithoutVariantsInput = {
+    id?: string
+    name: string
+    descriptionShort: string
+    descriptionLong: string
+    price: number
+    stock: number
+    isHidden?: boolean
+    sizingType: $Enums.SizingType
+    storefront?: $Enums.Storefront | null
+    categoryId: string
+    subCategoryId?: string | null
+    salePercent?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    variantSetId?: string | null
+    featuredProduct?: FeaturedProductUncheckedCreateNestedOneWithoutProductInput
+    cartItems?: CartItemUncheckedCreateNestedManyWithoutProductInput
+    orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
+    images?: ProductImageUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutVariantsInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutVariantsInput, ProductUncheckedCreateWithoutVariantsInput>
+  }
+
+  export type CartItemCreateWithoutVariantInput = {
+    id?: string
+    quantity?: number
+    size?: string | null
+    priceAtTimeOfAddition?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    cart: CartCreateNestedOneWithoutCartItemsInput
+    product: ProductCreateNestedOneWithoutCartItemsInput
+  }
+
+  export type CartItemUncheckedCreateWithoutVariantInput = {
+    id?: string
+    quantity?: number
+    size?: string | null
+    priceAtTimeOfAddition?: number | null
+    cartId: string
+    productId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CartItemCreateOrConnectWithoutVariantInput = {
+    where: CartItemWhereUniqueInput
+    create: XOR<CartItemCreateWithoutVariantInput, CartItemUncheckedCreateWithoutVariantInput>
+  }
+
+  export type CartItemCreateManyVariantInputEnvelope = {
+    data: CartItemCreateManyVariantInput | CartItemCreateManyVariantInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OrderItemCreateWithoutVariantInput = {
+    id?: string
+    quantity?: number
+    size?: string | null
+    priceAtTimeOfOrder?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    order: OrderCreateNestedOneWithoutOrderItemsInput
+    product: ProductCreateNestedOneWithoutOrderItemsInput
+  }
+
+  export type OrderItemUncheckedCreateWithoutVariantInput = {
+    id?: string
+    quantity?: number
+    size?: string | null
+    orderId: string
+    productId: string
+    priceAtTimeOfOrder?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrderItemCreateOrConnectWithoutVariantInput = {
+    where: OrderItemWhereUniqueInput
+    create: XOR<OrderItemCreateWithoutVariantInput, OrderItemUncheckedCreateWithoutVariantInput>
+  }
+
+  export type OrderItemCreateManyVariantInputEnvelope = {
+    data: OrderItemCreateManyVariantInput | OrderItemCreateManyVariantInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductUpsertWithoutVariantsInput = {
+    update: XOR<ProductUpdateWithoutVariantsInput, ProductUncheckedUpdateWithoutVariantsInput>
+    create: XOR<ProductCreateWithoutVariantsInput, ProductUncheckedCreateWithoutVariantsInput>
+    where?: ProductWhereInput
+  }
+
+  export type ProductUpdateToOneWithWhereWithoutVariantsInput = {
+    where?: ProductWhereInput
+    data: XOR<ProductUpdateWithoutVariantsInput, ProductUncheckedUpdateWithoutVariantsInput>
+  }
+
+  export type ProductUpdateWithoutVariantsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    descriptionShort?: StringFieldUpdateOperationsInput | string
+    descriptionLong?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    isHidden?: BoolFieldUpdateOperationsInput | boolean
+    sizingType?: EnumSizingTypeFieldUpdateOperationsInput | $Enums.SizingType
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
+    salePercent?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
+    subCategory?: SubCategoryUpdateOneWithoutProductsNestedInput
+    featuredProduct?: FeaturedProductUpdateOneWithoutProductNestedInput
+    cartItems?: CartItemUpdateManyWithoutProductNestedInput
+    orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    reviews?: ReviewUpdateManyWithoutProductNestedInput
+    images?: ProductImageUpdateManyWithoutProductNestedInput
+    variantSet?: VariantSetUpdateOneWithoutProductsNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutVariantsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    descriptionShort?: StringFieldUpdateOperationsInput | string
+    descriptionLong?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    isHidden?: BoolFieldUpdateOperationsInput | boolean
+    sizingType?: EnumSizingTypeFieldUpdateOperationsInput | $Enums.SizingType
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
+    categoryId?: StringFieldUpdateOperationsInput | string
+    subCategoryId?: NullableStringFieldUpdateOperationsInput | string | null
+    salePercent?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    variantSetId?: NullableStringFieldUpdateOperationsInput | string | null
+    featuredProduct?: FeaturedProductUncheckedUpdateOneWithoutProductNestedInput
+    cartItems?: CartItemUncheckedUpdateManyWithoutProductNestedInput
+    orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
+    images?: ProductImageUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type CartItemUpsertWithWhereUniqueWithoutVariantInput = {
+    where: CartItemWhereUniqueInput
+    update: XOR<CartItemUpdateWithoutVariantInput, CartItemUncheckedUpdateWithoutVariantInput>
+    create: XOR<CartItemCreateWithoutVariantInput, CartItemUncheckedCreateWithoutVariantInput>
+  }
+
+  export type CartItemUpdateWithWhereUniqueWithoutVariantInput = {
+    where: CartItemWhereUniqueInput
+    data: XOR<CartItemUpdateWithoutVariantInput, CartItemUncheckedUpdateWithoutVariantInput>
+  }
+
+  export type CartItemUpdateManyWithWhereWithoutVariantInput = {
+    where: CartItemScalarWhereInput
+    data: XOR<CartItemUpdateManyMutationInput, CartItemUncheckedUpdateManyWithoutVariantInput>
+  }
+
+  export type OrderItemUpsertWithWhereUniqueWithoutVariantInput = {
+    where: OrderItemWhereUniqueInput
+    update: XOR<OrderItemUpdateWithoutVariantInput, OrderItemUncheckedUpdateWithoutVariantInput>
+    create: XOR<OrderItemCreateWithoutVariantInput, OrderItemUncheckedCreateWithoutVariantInput>
+  }
+
+  export type OrderItemUpdateWithWhereUniqueWithoutVariantInput = {
+    where: OrderItemWhereUniqueInput
+    data: XOR<OrderItemUpdateWithoutVariantInput, OrderItemUncheckedUpdateWithoutVariantInput>
+  }
+
+  export type OrderItemUpdateManyWithWhereWithoutVariantInput = {
+    where: OrderItemScalarWhereInput
+    data: XOR<OrderItemUpdateManyMutationInput, OrderItemUncheckedUpdateManyWithoutVariantInput>
+  }
+
+  export type ProductCreateWithoutVariantSetInput = {
+    id?: string
+    name: string
+    descriptionShort: string
+    descriptionLong: string
+    price: number
+    stock: number
+    isHidden?: boolean
+    sizingType: $Enums.SizingType
+    storefront?: $Enums.Storefront | null
+    salePercent?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    category: CategoryCreateNestedOneWithoutProductsInput
+    subCategory?: SubCategoryCreateNestedOneWithoutProductsInput
+    featuredProduct?: FeaturedProductCreateNestedOneWithoutProductInput
+    cartItems?: CartItemCreateNestedManyWithoutProductInput
+    orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    reviews?: ReviewCreateNestedManyWithoutProductInput
+    images?: ProductImageCreateNestedManyWithoutProductInput
+    variants?: VariantCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductUncheckedCreateWithoutVariantSetInput = {
+    id?: string
+    name: string
+    descriptionShort: string
+    descriptionLong: string
+    price: number
+    stock: number
+    isHidden?: boolean
+    sizingType: $Enums.SizingType
+    storefront?: $Enums.Storefront | null
+    categoryId: string
+    subCategoryId?: string | null
+    salePercent?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    featuredProduct?: FeaturedProductUncheckedCreateNestedOneWithoutProductInput
+    cartItems?: CartItemUncheckedCreateNestedManyWithoutProductInput
+    orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
+    images?: ProductImageUncheckedCreateNestedManyWithoutProductInput
+    variants?: VariantUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutVariantSetInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutVariantSetInput, ProductUncheckedCreateWithoutVariantSetInput>
+  }
+
+  export type ProductCreateManyVariantSetInputEnvelope = {
+    data: ProductCreateManyVariantSetInput | ProductCreateManyVariantSetInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductUpsertWithWhereUniqueWithoutVariantSetInput = {
+    where: ProductWhereUniqueInput
+    update: XOR<ProductUpdateWithoutVariantSetInput, ProductUncheckedUpdateWithoutVariantSetInput>
+    create: XOR<ProductCreateWithoutVariantSetInput, ProductUncheckedCreateWithoutVariantSetInput>
+  }
+
+  export type ProductUpdateWithWhereUniqueWithoutVariantSetInput = {
+    where: ProductWhereUniqueInput
+    data: XOR<ProductUpdateWithoutVariantSetInput, ProductUncheckedUpdateWithoutVariantSetInput>
+  }
+
+  export type ProductUpdateManyWithWhereWithoutVariantSetInput = {
+    where: ProductScalarWhereInput
+    data: XOR<ProductUpdateManyMutationInput, ProductUncheckedUpdateManyWithoutVariantSetInput>
+  }
+
   export type ProductCreateWithoutImagesInput = {
     id?: string
     name: string
@@ -26338,6 +30289,8 @@ export namespace Prisma {
     cartItems?: CartItemCreateNestedManyWithoutProductInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
     reviews?: ReviewCreateNestedManyWithoutProductInput
+    variants?: VariantCreateNestedManyWithoutProductInput
+    variantSet?: VariantSetCreateNestedOneWithoutProductsInput
   }
 
   export type ProductUncheckedCreateWithoutImagesInput = {
@@ -26355,10 +30308,12 @@ export namespace Prisma {
     salePercent?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    variantSetId?: string | null
     featuredProduct?: FeaturedProductUncheckedCreateNestedOneWithoutProductInput
     cartItems?: CartItemUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
+    variants?: VariantUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutImagesInput = {
@@ -26396,6 +30351,8 @@ export namespace Prisma {
     cartItems?: CartItemUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
     reviews?: ReviewUpdateManyWithoutProductNestedInput
+    variants?: VariantUpdateManyWithoutProductNestedInput
+    variantSet?: VariantSetUpdateOneWithoutProductsNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutImagesInput = {
@@ -26413,10 +30370,12 @@ export namespace Prisma {
     salePercent?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    variantSetId?: NullableStringFieldUpdateOperationsInput | string | null
     featuredProduct?: FeaturedProductUncheckedUpdateOneWithoutProductNestedInput
     cartItems?: CartItemUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
+    variants?: VariantUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type UserCreateWithoutEmailListInput = {
@@ -26542,6 +30501,8 @@ export namespace Prisma {
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
     reviews?: ReviewCreateNestedManyWithoutProductInput
     images?: ProductImageCreateNestedManyWithoutProductInput
+    variants?: VariantCreateNestedManyWithoutProductInput
+    variantSet?: VariantSetCreateNestedOneWithoutProductsInput
   }
 
   export type ProductUncheckedCreateWithoutFeaturedProductInput = {
@@ -26559,10 +30520,12 @@ export namespace Prisma {
     salePercent?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    variantSetId?: string | null
     cartItems?: CartItemUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     images?: ProductImageUncheckedCreateNestedManyWithoutProductInput
+    variants?: VariantUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutFeaturedProductInput = {
@@ -26600,6 +30563,8 @@ export namespace Prisma {
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
     reviews?: ReviewUpdateManyWithoutProductNestedInput
     images?: ProductImageUpdateManyWithoutProductNestedInput
+    variants?: VariantUpdateManyWithoutProductNestedInput
+    variantSet?: VariantSetUpdateOneWithoutProductsNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutFeaturedProductInput = {
@@ -26617,10 +30582,12 @@ export namespace Prisma {
     salePercent?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    variantSetId?: NullableStringFieldUpdateOperationsInput | string | null
     cartItems?: CartItemUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     images?: ProductImageUncheckedUpdateManyWithoutProductNestedInput
+    variants?: VariantUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type UserCreateWithoutCartsInput = {
@@ -26680,6 +30647,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     product: ProductCreateNestedOneWithoutCartItemsInput
+    variant?: VariantCreateNestedOneWithoutCartItemsInput
   }
 
   export type CartItemUncheckedCreateWithoutCartInput = {
@@ -26688,6 +30656,7 @@ export namespace Prisma {
     size?: string | null
     priceAtTimeOfAddition?: number | null
     productId: string
+    variantId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -26813,6 +30782,8 @@ export namespace Prisma {
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
     reviews?: ReviewCreateNestedManyWithoutProductInput
     images?: ProductImageCreateNestedManyWithoutProductInput
+    variants?: VariantCreateNestedManyWithoutProductInput
+    variantSet?: VariantSetCreateNestedOneWithoutProductsInput
   }
 
   export type ProductUncheckedCreateWithoutCartItemsInput = {
@@ -26830,15 +30801,46 @@ export namespace Prisma {
     salePercent?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    variantSetId?: string | null
     featuredProduct?: FeaturedProductUncheckedCreateNestedOneWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     images?: ProductImageUncheckedCreateNestedManyWithoutProductInput
+    variants?: VariantUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutCartItemsInput = {
     where: ProductWhereUniqueInput
     create: XOR<ProductCreateWithoutCartItemsInput, ProductUncheckedCreateWithoutCartItemsInput>
+  }
+
+  export type VariantCreateWithoutCartItemsInput = {
+    id?: string
+    name: string
+    position?: number
+    stock?: number
+    price?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    product: ProductCreateNestedOneWithoutVariantsInput
+    orderItems?: OrderItemCreateNestedManyWithoutVariantInput
+  }
+
+  export type VariantUncheckedCreateWithoutCartItemsInput = {
+    id?: string
+    productId: string
+    name: string
+    position?: number
+    stock?: number
+    price?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orderItems?: OrderItemUncheckedCreateNestedManyWithoutVariantInput
+  }
+
+  export type VariantCreateOrConnectWithoutCartItemsInput = {
+    where: VariantWhereUniqueInput
+    create: XOR<VariantCreateWithoutCartItemsInput, VariantUncheckedCreateWithoutCartItemsInput>
   }
 
   export type CartUpsertWithoutCartItemsInput = {
@@ -26898,6 +30900,8 @@ export namespace Prisma {
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
     reviews?: ReviewUpdateManyWithoutProductNestedInput
     images?: ProductImageUpdateManyWithoutProductNestedInput
+    variants?: VariantUpdateManyWithoutProductNestedInput
+    variantSet?: VariantSetUpdateOneWithoutProductsNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutCartItemsInput = {
@@ -26915,10 +30919,47 @@ export namespace Prisma {
     salePercent?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    variantSetId?: NullableStringFieldUpdateOperationsInput | string | null
     featuredProduct?: FeaturedProductUncheckedUpdateOneWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     images?: ProductImageUncheckedUpdateManyWithoutProductNestedInput
+    variants?: VariantUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type VariantUpsertWithoutCartItemsInput = {
+    update: XOR<VariantUpdateWithoutCartItemsInput, VariantUncheckedUpdateWithoutCartItemsInput>
+    create: XOR<VariantCreateWithoutCartItemsInput, VariantUncheckedCreateWithoutCartItemsInput>
+    where?: VariantWhereInput
+  }
+
+  export type VariantUpdateToOneWithWhereWithoutCartItemsInput = {
+    where?: VariantWhereInput
+    data: XOR<VariantUpdateWithoutCartItemsInput, VariantUncheckedUpdateWithoutCartItemsInput>
+  }
+
+  export type VariantUpdateWithoutCartItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    position?: IntFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    product?: ProductUpdateOneRequiredWithoutVariantsNestedInput
+    orderItems?: OrderItemUpdateManyWithoutVariantNestedInput
+  }
+
+  export type VariantUncheckedUpdateWithoutCartItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    position?: IntFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orderItems?: OrderItemUncheckedUpdateManyWithoutVariantNestedInput
   }
 
   export type OrderItemCreateWithoutOrderInput = {
@@ -26929,6 +30970,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     product: ProductCreateNestedOneWithoutOrderItemsInput
+    variant?: VariantCreateNestedOneWithoutOrderItemsInput
   }
 
   export type OrderItemUncheckedCreateWithoutOrderInput = {
@@ -26937,6 +30979,7 @@ export namespace Prisma {
     size?: string | null
     productId: string
     priceAtTimeOfOrder?: number | null
+    variantId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -27221,6 +31264,8 @@ export namespace Prisma {
     cartItems?: CartItemCreateNestedManyWithoutProductInput
     reviews?: ReviewCreateNestedManyWithoutProductInput
     images?: ProductImageCreateNestedManyWithoutProductInput
+    variants?: VariantCreateNestedManyWithoutProductInput
+    variantSet?: VariantSetCreateNestedOneWithoutProductsInput
   }
 
   export type ProductUncheckedCreateWithoutOrderItemsInput = {
@@ -27238,15 +31283,46 @@ export namespace Prisma {
     salePercent?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    variantSetId?: string | null
     featuredProduct?: FeaturedProductUncheckedCreateNestedOneWithoutProductInput
     cartItems?: CartItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     images?: ProductImageUncheckedCreateNestedManyWithoutProductInput
+    variants?: VariantUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutOrderItemsInput = {
     where: ProductWhereUniqueInput
     create: XOR<ProductCreateWithoutOrderItemsInput, ProductUncheckedCreateWithoutOrderItemsInput>
+  }
+
+  export type VariantCreateWithoutOrderItemsInput = {
+    id?: string
+    name: string
+    position?: number
+    stock?: number
+    price?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    product: ProductCreateNestedOneWithoutVariantsInput
+    cartItems?: CartItemCreateNestedManyWithoutVariantInput
+  }
+
+  export type VariantUncheckedCreateWithoutOrderItemsInput = {
+    id?: string
+    productId: string
+    name: string
+    position?: number
+    stock?: number
+    price?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    cartItems?: CartItemUncheckedCreateNestedManyWithoutVariantInput
+  }
+
+  export type VariantCreateOrConnectWithoutOrderItemsInput = {
+    where: VariantWhereUniqueInput
+    create: XOR<VariantCreateWithoutOrderItemsInput, VariantUncheckedCreateWithoutOrderItemsInput>
   }
 
   export type OrderUpsertWithoutOrderItemsInput = {
@@ -27328,6 +31404,8 @@ export namespace Prisma {
     cartItems?: CartItemUpdateManyWithoutProductNestedInput
     reviews?: ReviewUpdateManyWithoutProductNestedInput
     images?: ProductImageUpdateManyWithoutProductNestedInput
+    variants?: VariantUpdateManyWithoutProductNestedInput
+    variantSet?: VariantSetUpdateOneWithoutProductsNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutOrderItemsInput = {
@@ -27345,10 +31423,47 @@ export namespace Prisma {
     salePercent?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    variantSetId?: NullableStringFieldUpdateOperationsInput | string | null
     featuredProduct?: FeaturedProductUncheckedUpdateOneWithoutProductNestedInput
     cartItems?: CartItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     images?: ProductImageUncheckedUpdateManyWithoutProductNestedInput
+    variants?: VariantUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type VariantUpsertWithoutOrderItemsInput = {
+    update: XOR<VariantUpdateWithoutOrderItemsInput, VariantUncheckedUpdateWithoutOrderItemsInput>
+    create: XOR<VariantCreateWithoutOrderItemsInput, VariantUncheckedCreateWithoutOrderItemsInput>
+    where?: VariantWhereInput
+  }
+
+  export type VariantUpdateToOneWithWhereWithoutOrderItemsInput = {
+    where?: VariantWhereInput
+    data: XOR<VariantUpdateWithoutOrderItemsInput, VariantUncheckedUpdateWithoutOrderItemsInput>
+  }
+
+  export type VariantUpdateWithoutOrderItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    position?: IntFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    product?: ProductUpdateOneRequiredWithoutVariantsNestedInput
+    cartItems?: CartItemUpdateManyWithoutVariantNestedInput
+  }
+
+  export type VariantUncheckedUpdateWithoutOrderItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    position?: IntFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cartItems?: CartItemUncheckedUpdateManyWithoutVariantNestedInput
   }
 
   export type PromoCodeUsageCreateWithoutPromoCodeInput = {
@@ -27879,6 +31994,7 @@ export namespace Prisma {
     salePercent?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    variantSetId?: string | null
   }
 
   export type SubCategoryCreateManyCategoryInput = {
@@ -27908,6 +32024,8 @@ export namespace Prisma {
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
     reviews?: ReviewUpdateManyWithoutProductNestedInput
     images?: ProductImageUpdateManyWithoutProductNestedInput
+    variants?: VariantUpdateManyWithoutProductNestedInput
+    variantSet?: VariantSetUpdateOneWithoutProductsNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutCategoryInput = {
@@ -27924,11 +32042,13 @@ export namespace Prisma {
     salePercent?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    variantSetId?: NullableStringFieldUpdateOperationsInput | string | null
     featuredProduct?: FeaturedProductUncheckedUpdateOneWithoutProductNestedInput
     cartItems?: CartItemUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     images?: ProductImageUncheckedUpdateManyWithoutProductNestedInput
+    variants?: VariantUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateManyWithoutCategoryInput = {
@@ -27945,6 +32065,7 @@ export namespace Prisma {
     salePercent?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    variantSetId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type SubCategoryUpdateWithoutCategoryInput = {
@@ -27987,6 +32108,7 @@ export namespace Prisma {
     salePercent?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    variantSetId?: string | null
   }
 
   export type ProductUpdateWithoutSubCategoryInput = {
@@ -28008,6 +32130,8 @@ export namespace Prisma {
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
     reviews?: ReviewUpdateManyWithoutProductNestedInput
     images?: ProductImageUpdateManyWithoutProductNestedInput
+    variants?: VariantUpdateManyWithoutProductNestedInput
+    variantSet?: VariantSetUpdateOneWithoutProductsNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutSubCategoryInput = {
@@ -28024,11 +32148,13 @@ export namespace Prisma {
     salePercent?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    variantSetId?: NullableStringFieldUpdateOperationsInput | string | null
     featuredProduct?: FeaturedProductUncheckedUpdateOneWithoutProductNestedInput
     cartItems?: CartItemUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     images?: ProductImageUncheckedUpdateManyWithoutProductNestedInput
+    variants?: VariantUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateManyWithoutSubCategoryInput = {
@@ -28045,6 +32171,7 @@ export namespace Prisma {
     salePercent?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    variantSetId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type CartItemCreateManyProductInput = {
@@ -28053,6 +32180,7 @@ export namespace Prisma {
     size?: string | null
     priceAtTimeOfAddition?: number | null
     cartId: string
+    variantId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -28063,6 +32191,7 @@ export namespace Prisma {
     size?: string | null
     orderId: string
     priceAtTimeOfOrder?: number | null
+    variantId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -28082,6 +32211,16 @@ export namespace Prisma {
     url: string
   }
 
+  export type VariantCreateManyProductInput = {
+    id?: string
+    name: string
+    position?: number
+    stock?: number
+    price?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type CartItemUpdateWithoutProductInput = {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
@@ -28090,6 +32229,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     cart?: CartUpdateOneRequiredWithoutCartItemsNestedInput
+    variant?: VariantUpdateOneWithoutCartItemsNestedInput
   }
 
   export type CartItemUncheckedUpdateWithoutProductInput = {
@@ -28098,6 +32238,7 @@ export namespace Prisma {
     size?: NullableStringFieldUpdateOperationsInput | string | null
     priceAtTimeOfAddition?: NullableFloatFieldUpdateOperationsInput | number | null
     cartId?: StringFieldUpdateOperationsInput | string
+    variantId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -28108,6 +32249,7 @@ export namespace Prisma {
     size?: NullableStringFieldUpdateOperationsInput | string | null
     priceAtTimeOfAddition?: NullableFloatFieldUpdateOperationsInput | number | null
     cartId?: StringFieldUpdateOperationsInput | string
+    variantId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -28120,6 +32262,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     order?: OrderUpdateOneRequiredWithoutOrderItemsNestedInput
+    variant?: VariantUpdateOneWithoutOrderItemsNestedInput
   }
 
   export type OrderItemUncheckedUpdateWithoutProductInput = {
@@ -28128,6 +32271,7 @@ export namespace Prisma {
     size?: NullableStringFieldUpdateOperationsInput | string | null
     orderId?: StringFieldUpdateOperationsInput | string
     priceAtTimeOfOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    variantId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -28138,6 +32282,7 @@ export namespace Prisma {
     size?: NullableStringFieldUpdateOperationsInput | string | null
     orderId?: StringFieldUpdateOperationsInput | string
     priceAtTimeOfOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    variantId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -28187,12 +32332,215 @@ export namespace Prisma {
     url?: StringFieldUpdateOperationsInput | string
   }
 
+  export type VariantUpdateWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    position?: IntFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cartItems?: CartItemUpdateManyWithoutVariantNestedInput
+    orderItems?: OrderItemUpdateManyWithoutVariantNestedInput
+  }
+
+  export type VariantUncheckedUpdateWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    position?: IntFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cartItems?: CartItemUncheckedUpdateManyWithoutVariantNestedInput
+    orderItems?: OrderItemUncheckedUpdateManyWithoutVariantNestedInput
+  }
+
+  export type VariantUncheckedUpdateManyWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    position?: IntFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CartItemCreateManyVariantInput = {
+    id?: string
+    quantity?: number
+    size?: string | null
+    priceAtTimeOfAddition?: number | null
+    cartId: string
+    productId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrderItemCreateManyVariantInput = {
+    id?: string
+    quantity?: number
+    size?: string | null
+    orderId: string
+    productId: string
+    priceAtTimeOfOrder?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CartItemUpdateWithoutVariantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    priceAtTimeOfAddition?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cart?: CartUpdateOneRequiredWithoutCartItemsNestedInput
+    product?: ProductUpdateOneRequiredWithoutCartItemsNestedInput
+  }
+
+  export type CartItemUncheckedUpdateWithoutVariantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    priceAtTimeOfAddition?: NullableFloatFieldUpdateOperationsInput | number | null
+    cartId?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CartItemUncheckedUpdateManyWithoutVariantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    priceAtTimeOfAddition?: NullableFloatFieldUpdateOperationsInput | number | null
+    cartId?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderItemUpdateWithoutVariantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    priceAtTimeOfOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OrderUpdateOneRequiredWithoutOrderItemsNestedInput
+    product?: ProductUpdateOneRequiredWithoutOrderItemsNestedInput
+  }
+
+  export type OrderItemUncheckedUpdateWithoutVariantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    orderId?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    priceAtTimeOfOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderItemUncheckedUpdateManyWithoutVariantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    size?: NullableStringFieldUpdateOperationsInput | string | null
+    orderId?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    priceAtTimeOfOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductCreateManyVariantSetInput = {
+    id?: string
+    name: string
+    descriptionShort: string
+    descriptionLong: string
+    price: number
+    stock: number
+    isHidden?: boolean
+    sizingType: $Enums.SizingType
+    storefront?: $Enums.Storefront | null
+    categoryId: string
+    subCategoryId?: string | null
+    salePercent?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductUpdateWithoutVariantSetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    descriptionShort?: StringFieldUpdateOperationsInput | string
+    descriptionLong?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    isHidden?: BoolFieldUpdateOperationsInput | boolean
+    sizingType?: EnumSizingTypeFieldUpdateOperationsInput | $Enums.SizingType
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
+    salePercent?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
+    subCategory?: SubCategoryUpdateOneWithoutProductsNestedInput
+    featuredProduct?: FeaturedProductUpdateOneWithoutProductNestedInput
+    cartItems?: CartItemUpdateManyWithoutProductNestedInput
+    orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    reviews?: ReviewUpdateManyWithoutProductNestedInput
+    images?: ProductImageUpdateManyWithoutProductNestedInput
+    variants?: VariantUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutVariantSetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    descriptionShort?: StringFieldUpdateOperationsInput | string
+    descriptionLong?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    isHidden?: BoolFieldUpdateOperationsInput | boolean
+    sizingType?: EnumSizingTypeFieldUpdateOperationsInput | $Enums.SizingType
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
+    categoryId?: StringFieldUpdateOperationsInput | string
+    subCategoryId?: NullableStringFieldUpdateOperationsInput | string | null
+    salePercent?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    featuredProduct?: FeaturedProductUncheckedUpdateOneWithoutProductNestedInput
+    cartItems?: CartItemUncheckedUpdateManyWithoutProductNestedInput
+    orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
+    images?: ProductImageUncheckedUpdateManyWithoutProductNestedInput
+    variants?: VariantUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateManyWithoutVariantSetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    descriptionShort?: StringFieldUpdateOperationsInput | string
+    descriptionLong?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    stock?: IntFieldUpdateOperationsInput | number
+    isHidden?: BoolFieldUpdateOperationsInput | boolean
+    sizingType?: EnumSizingTypeFieldUpdateOperationsInput | $Enums.SizingType
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
+    categoryId?: StringFieldUpdateOperationsInput | string
+    subCategoryId?: NullableStringFieldUpdateOperationsInput | string | null
+    salePercent?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type CartItemCreateManyCartInput = {
     id?: string
     quantity?: number
     size?: string | null
     priceAtTimeOfAddition?: number | null
     productId: string
+    variantId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -28205,6 +32553,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     product?: ProductUpdateOneRequiredWithoutCartItemsNestedInput
+    variant?: VariantUpdateOneWithoutCartItemsNestedInput
   }
 
   export type CartItemUncheckedUpdateWithoutCartInput = {
@@ -28213,6 +32562,7 @@ export namespace Prisma {
     size?: NullableStringFieldUpdateOperationsInput | string | null
     priceAtTimeOfAddition?: NullableFloatFieldUpdateOperationsInput | number | null
     productId?: StringFieldUpdateOperationsInput | string
+    variantId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -28223,6 +32573,7 @@ export namespace Prisma {
     size?: NullableStringFieldUpdateOperationsInput | string | null
     priceAtTimeOfAddition?: NullableFloatFieldUpdateOperationsInput | number | null
     productId?: StringFieldUpdateOperationsInput | string
+    variantId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -28233,6 +32584,7 @@ export namespace Prisma {
     size?: string | null
     productId: string
     priceAtTimeOfOrder?: number | null
+    variantId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -28263,6 +32615,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     product?: ProductUpdateOneRequiredWithoutOrderItemsNestedInput
+    variant?: VariantUpdateOneWithoutOrderItemsNestedInput
   }
 
   export type OrderItemUncheckedUpdateWithoutOrderInput = {
@@ -28271,6 +32624,7 @@ export namespace Prisma {
     size?: NullableStringFieldUpdateOperationsInput | string | null
     productId?: StringFieldUpdateOperationsInput | string
     priceAtTimeOfOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    variantId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -28281,6 +32635,7 @@ export namespace Prisma {
     size?: NullableStringFieldUpdateOperationsInput | string | null
     productId?: StringFieldUpdateOperationsInput | string
     priceAtTimeOfOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    variantId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
